@@ -62,7 +62,6 @@ class SettingsPage {
             this.renderCurrencyPairs();
             await this.loadProfiles();
             this.loadDNDSettings();
-            await this.checkNotificationPermission();
             await this.updateSyncSummary(true);
             this._updatePlaintextWarning();
 
@@ -188,7 +187,6 @@ class SettingsPage {
         this.setChecked('hideCurrencyIcon', this.settings.hideCurrencyIcon === true);
         this.setChecked('bgRotateEnabled', !!this.settings.bgRotateEnabled);
         this.setChecked('dndEnabled', !!(this.settings.doNotDisturb && this.settings.doNotDisturb.enabled));
-        this.setChecked('notificationsEnabled', !!this.settings.notificationsEnabled);
         this.setChecked('tileSortFoldersFirst', this.settings.tileSortFoldersFirst === true);
         this.setChecked('noteSortFoldersFirst', this.settings.noteSortFoldersFirst === true);
         this.setChecked('folderShowEmpty', this.settings.folderShowEmpty !== false);
@@ -1146,32 +1144,13 @@ class SettingsPage {
         this.showStatus(this.tf('profileAdded', { name }), 'success');
     }
 
-    /* ==================== DND / Notifications ==================== */
+    /* ==================== DND ==================== */
 
     loadDNDSettings() {
         const dnd = this.settings.doNotDisturb || {};
         this.setChecked('dndEnabled', !!dnd.enabled);
         this.setValue('dndStart', dnd.start || '22:00');
         this.setValue('dndEnd', dnd.end || '08:00');
-    }
-
-    async checkNotificationPermission() {
-        try {
-            const has = await api.permissions.contains({ permissions: ['notifications'] });
-            const cb = document.getElementById('notificationsEnabled');
-            if (cb) cb.checked = has;
-        } catch (e) {}
-    }
-
-    async requestNotificationPermission() {
-        try {
-            const granted = await api.permissions.request({ permissions: ['notifications'] });
-            const cb = document.getElementById('notificationsEnabled');
-            if (cb) cb.checked = granted;
-            this.showStatus(this.t(granted ? 'notifEnabled' : 'notifDenied'), granted ? 'success' : 'info');
-        } catch (e) {
-            this.showStatus(this.t('errPrefix') + e.message, 'error');
-        }
     }
 
     /* ==================== Синхронизация ==================== */
@@ -1325,7 +1304,6 @@ class SettingsPage {
         s.tileSortFoldersFirst = document.getElementById('tileSortFoldersFirst')?.checked ?? false;
         s.noteSortFoldersFirst = document.getElementById('noteSortFoldersFirst')?.checked ?? false;
         s.folderShowEmpty = document.getElementById('folderShowEmpty')?.checked ?? true;
-        s.notificationsEnabled = document.getElementById('notificationsEnabled')?.checked ?? false;
 
         s.syncMode = document.getElementById('syncMode')?.value || 'merge';
 
@@ -1628,20 +1606,6 @@ class SettingsPage {
 
         const encKeyEl = document.getElementById('encryptionKey');
         if (encKeyEl) encKeyEl.oninput = () => this._updatePlaintextWarning();
-
-        const notifCb = document.getElementById('notificationsEnabled');
-        if (notifCb) {
-            notifCb.onchange = async (e) => {
-                if (e.target.checked) {
-                    await this.requestNotificationPermission();
-                } else {
-                    try {
-                        await api.permissions.remove({ permissions: ['notifications'] });
-                        this.showStatus(this.t('notifDisabled'), 'info');
-                    } catch (err) {}
-                }
-            };
-        }
 
         if (window.matchMedia) {
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {

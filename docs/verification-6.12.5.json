@@ -1,0 +1,54 @@
+{
+  "version": "6.12.5",
+  "date": "2026-11-30",
+  "purpose": "устранение отказа Chrome Web Store (Purple Potassium, неиспользуемое разрешение notifications)",
+  "previousRejection": {
+    "version": "6.12.4",
+    "date": "2026-11-27",
+    "violationType": "Использование разрешений",
+    "violationId": "Purple Potassium",
+    "message": "Не используются некоторые запрошенные разрешения: notifications",
+    "source": "консоль разработчика, вкладка «Статус»"
+  },
+  "changes": {
+    "manifest": "удалён optional_permissions",
+    "optionsHtml": "удалён переключатель уведомлений",
+    "optionsJs": "удалены методы запроса и проверки разрешения, обработчик и сохранение настройки",
+    "defaults": "удалён notificationsEnabled",
+    "privacyHtml": "формулировка о разрешениях обновлена"
+  },
+  "verification": {
+    "optionalPermissionsInPackage": "отсутствует",
+    "notificationsReferencesInCode": "нет обращений к API уведомлений",
+    "remainingPermissionsUsed": {
+      "storage": true,
+      "unlimitedStorage": true,
+      "tabs": true,
+      "alarms": true,
+      "bookmarks": true,
+      "history": true,
+      "contextMenus": true,
+      "windows": true
+    },
+    "storePackage": {
+      "name": "Private Speed Dial",
+      "version": "6.12.5",
+      "manifestVersion": 3,
+      "files": 42,
+      "manifestAtRoot": true,
+      "icons": "16x16, 48x48, 128x128",
+      "remoteCode": "нет"
+    },
+    "checks": {
+      "syncShared": "ok",
+      "nodeSyntaxErrors": 0,
+      "unitTests": 20,
+      "unitTestsFailed": 0
+    }
+  },
+  "nextStep": "загрузить ZIP в консоль и отправить на проверку; апелляция не требуется",
+  "limits": {
+    "apkRebuilt": false,
+    "apkVersionInRelease": "6.10.3"
+  }
+}

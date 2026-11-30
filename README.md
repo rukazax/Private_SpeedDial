@@ -9,7 +9,7 @@
 **RU** · [English](#english)
 
 [![автор](https://img.shields.io/badge/автор-rukazax-4b6bfb?style=flat-square)](https://github.com/rukazax)
-[![version](https://img.shields.io/badge/version-6.12.4-8a2be2?style=flat-square)](https://github.com/rukazax/Private_SpeedDial/releases/latest)
+[![version](https://img.shields.io/badge/version-6.12.5-8a2be2?style=flat-square)](https://github.com/rukazax/Private_SpeedDial/releases/latest)
 [![статус](https://img.shields.io/badge/статус-stable-8a2be2?style=flat-square)](https://github.com/rukazax/Private_SpeedDial/releases/latest)
 [![Chrome](https://img.shields.io/badge/Chrome-MV3-1f3a6e?style=flat-square)](https://chromewebstore.google.com/detail/private-speeddial/eakakaeklcgnlanmpbndhjdljppehdof)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-1f3a6e?style=flat-square)](https://github.com/rukazax/Private_SpeedDial/releases/latest/download/Private-SpeedDial-Android.apk)
@@ -141,8 +141,8 @@ flowchart LR
 - [Обновления, релизы и стабильные ссылки загрузки](docs/UPDATES.md)
 - [Правила публикации релизов: APK и ZIP в одном latest](docs/RELEASING.md)
 - [Приватность, подпись APK и сообщение об ошибке безопасности](docs/SECURITY.md)
-- [Результаты проверки версии 6.12.4](docs/VERIFICATION.md) · [сводка в JSON](docs/verification-6.12.4.json)
-- [Что нового в 6.12.4](docs/RELEASE-6.12.4.md)
+- [Результаты проверки версии 6.12.5](docs/VERIFICATION.md) · [сводка в JSON](docs/verification-6.12.5.json)
+- [Что нового в 6.12.4](docs/RELEASE-6.12.5.md)
 - [Зависимости и их лицензии](THIRD_PARTY.md)
 - [История изменений](CHANGELOG.md)
 
@@ -281,8 +281,8 @@ When a new version is available, an **“Update” / “Skip release”** window
 - [Updates, releases and stable download links](docs/UPDATES.md)
 - [Release rules: APK and ZIP in one latest release](docs/RELEASING.md)
 - [Privacy, APK signature and the security disclosure](docs/SECURITY.md)
-- [Verification results for version 6.12.4](docs/VERIFICATION.md) · [JSON summary](docs/verification-6.12.4.json)
-- [What's new in 6.12.4](docs/RELEASE-6.12.4.md)
+- [Verification results for version 6.12.5](docs/VERIFICATION.md) · [JSON summary](docs/verification-6.12.5.json)
+- [What's new in 6.12.4](docs/RELEASE-6.12.5.md)
 - [Dependencies and their licenses](THIRD_PARTY.md)
 - [Changelog](CHANGELOG.md)
 

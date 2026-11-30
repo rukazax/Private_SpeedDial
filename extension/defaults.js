@@ -104,7 +104,6 @@ const DEFAULT_SETTINGS = {
     // --- Безопасность ---
     autoLockTimeout: 0,
     localEncryption: { enabled: false, key: '' },
-    notificationsEnabled: false,
 
     // --- Не беспокоить ---
     doNotDisturb: { enabled: false, start: '22:00', end: '08:00' }
@@ -122,7 +121,7 @@ const SYNC_EXCLUDED_KEYS = new Set([
     'pcloudAccessToken', 'pcloudFolder',
     'yandexToken', 'yandexFolder',
     'mailruEmail', 'mailruPassword', 'mailruFolder',
-    'notificationsEnabled', 'autoLockTimeout', 'localEncryption'
+    'autoLockTimeout', 'localEncryption'
 ]);
 
 /* ---------- Bundled-фон ---------- */
