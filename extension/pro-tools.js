@@ -15,7 +15,7 @@
    ============================================================ */
 
 (function () {
-    const PRO = { version: '6.12.5' };
+    const PRO = { version: '6.12.7' };
     window.PSPro = PRO;
 
     const app = () => window._speedDial;
@@ -87,22 +87,22 @@
 
     /* ---------------- снимок сайта как фон ---------------- */
 
-    /* mShots: без ключа и регистрации. Первый запрос может отдать заглушку,
-       повторный — готовый кадр. Адрес страницы уходит внешнему сервису,
-       поэтому включение всегда осознанное. */
-    PRO.screenshotUrl = function (url, w, h, bust) {
-        const width = w || 600;
-        const height = h || 400;
-        let out = 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(url) + `?w=${width}&h=${height}`;
-        if (bust) out += '&v=' + Date.now();
-        return out;
+    /* thum.io: без ключа и регистрации, отдаёт квадратный кадр заданной ширины.
+       URL сайта передаётся как есть, без кодирования — иначе сервис отвечает 400.
+       Кэш-бастер в адрес не добавляем: любой `?` внутри адреса сайта сервис
+       трактует как часть ссылки и отвечает 400 вместо снимка.
+       Адрес страницы уходит внешнему сервису, поэтому включение осознанное. */
+    PRO.screenshotUrl = function (url, w) {
+        const width = Math.max(320, Math.round(w || 600));
+        return 'https://image.thum.io/get/width/' + width + '/noanimate/' + String(url || '').trim();
     };
 
     PRO.parseShot = function (bgImage) {
-        if (!bgImage || !String(bgImage).includes('mshots')) return null;
-        const m = String(bgImage).match(/[?&]w=(\d+)/);
-        const n = String(bgImage).match(/[?&]h=(\d+)/);
-        return { width: m ? +m[1] : 600, height: n ? +n[1] : 400 };
+        const s = String(bgImage || '');
+        if (!s.includes('thum.io') && !s.includes('mshots')) return null;
+        const m = s.match(/width\/(\d+)/) || s.match(/[?&]w=(\d+)/);
+        const width = m ? +m[1] : 600;
+        return { width, height: width };
     };
 
     function shotSize() {
@@ -136,7 +136,7 @@
         let n = 0;
         (a.tiles || []).forEach(t => {
             if (set && !set.has(t.id)) return;
-            if (t.bgImage && String(t.bgImage).includes('mshots')) {
+            if (t.bgImage && (String(t.bgImage).includes('mshots') || String(t.bgImage).includes('thum.io'))) {
                 t.bgImage = '';
                 t.updatedAt = Date.now();
                 n++;
@@ -179,7 +179,7 @@
                 return;
             }
             let w = 600, h = 400, bust = false;
-            if (id === 'tileBgShotBigBtn') { w = 1200; h = 800; }
+            if (id === 'tileBgShotBigBtn') { w = 1200; h = 1200; }
             if (id === 'tileBgShotRefreshBtn') {
                 const field = document.getElementById('tileBgImageUrl');
                 const cur = PRO.parseShot(field && field.value);
@@ -640,7 +640,7 @@
         result.className = 'pro-list';
 
         /* --- снимки сайтов --- */
-        section(body, 'Фон — снимок сайта', 'Превью страницы подставляется как фон плитки. Снимок отдаёт внешний сервис mShots, поэтому адрес страницы уходит на s0.wp.com. Поштучно — правый клик по плитке или кнопки в диалоге.');
+        section(body, 'Фон — снимок сайта', 'Превью страницы подставляется как фон плитки. Снимок отдаёт внешний сервис thum.io, поэтому адрес страницы уходит на image.thum.io. Поштучно — правый клик по плитке или кнопки в диалоге.');
         const sizeRow = row(body);
         const cur = shotSize();
         const mkSize = (w, label) => {
@@ -651,9 +651,9 @@
             b.onclick = () => { PRO.setShotSize(w); ov.style.display = 'none'; PRO.openPanel(); };
             sizeRow.appendChild(b);
         };
-        mkSize(480, '480×320');
-        mkSize(600, '600×400');
-        mkSize(1200, '1200×800');
+        mkSize(480, '480 px');
+        mkSize(600, '600 px');
+        mkSize(1200, '1200 px');
 
         const shotRow = row(body);
         btn(shotRow, 'Снимок выделенным', async () => {
@@ -669,7 +669,7 @@
             const ids = (a.tiles || []).filter(t => folder === 'all' || t.folderId === folder).map(t => t.id);
             if (!ids.length) return;
             const s = shotSize();
-            if (!await DialogService.confirm(`Поставить фон-снимок ${ids.length} плиткам? Каждый адрес уйдёт на s0.wp.com.`)) return;
+            if (!await DialogService.confirm(`Поставить фон-снимок ${ids.length} плиткам? Каждый адрес уйдёт на image.thum.io.`)) return;
             const n = await PRO.makeShotFor(a, ids, s.w, s.h, false);
             result.innerHTML = `<div class="pro-list-item">Снимок поставлен: ${n} (${s.w}×${s.h})</div>`;
             body.appendChild(result);

@@ -1416,6 +1416,25 @@ class SettingsPage {
             });
         });
 
+        /* v6.12.7: кнопка «Обновить все фоны закладок» — первая в строке действий */
+        const refreshShotsBtn = document.getElementById('refreshBgShotsBtn');
+        if (refreshShotsBtn) {
+            refreshShotsBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                await this.refreshAllTileBackgrounds(refreshShotsBtn);
+            });
+        }
+
+        /* v6.12.7: ссылка на мобильное приложение всегда ведёт на APK последнего релиза */
+        const downloadMobileApp = document.getElementById('downloadMobileApp');
+        if (downloadMobileApp) {
+            const P = globalThis.SpeedDialProject;
+            if (P && P.repository && P.androidAsset) {
+                downloadMobileApp.href = P.repository + '/releases/latest/download/' + P.androidAsset;
+            }
+        }
+
         const syncNowBtn = document.getElementById('syncNowBtn');
         if (syncNowBtn) {
             syncNowBtn.addEventListener('click', async (e) => {
@@ -1611,6 +1630,77 @@ class SettingsPage {
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
                 if (this.settings?.theme === 'auto') this.applyTheme();
             });
+        }
+    }
+
+    /* v6.12.7: обновление фонов всех плиток снимками сайтов.
+       Если снимок не загрузился (403/404 или таймаут) — плитка остаётся
+       цветной в режиме авто: bgImage очищается, autoColor включается. */
+    async refreshAllTileBackgrounds(btn, limit) {
+        try {
+            if (btn) { this._flashButton(btn); this._setButtonLoading(btn, true); }
+            const data = await loadDataFromIDB();
+            const tiles = (data && Array.isArray(data.tiles)) ? data.tiles : null;
+            if (!tiles) { this.showStatus(this.t('refreshShotsNoData'), 'error'); return; }
+
+            const list = tiles.filter(x => /^https?:\/\//i.test(x.url || '')).slice(0, Number(limit) > 0 ? Number(limit) : undefined);
+            if (!list.length) { this.showStatus(this.t('refreshShotsNoData'), 'info'); return; }
+
+            const WIDTH = 600;
+            const CONCURRENCY = 4;
+            const TIMEOUT = 60000;
+            const shotUrl = u => 'https://image.thum.io/get/width/' + WIDTH + '/noanimate/' + String(u).trim();
+
+            const probe = url => new Promise(resolve => {
+                const img = new Image();
+                let settled = false;
+                const finish = ok => {
+                    if (settled) return;
+                    settled = true;
+                    img.onload = null;
+                    img.onerror = null;
+                    resolve(ok);
+                };
+                img.onload = () => finish(true);
+                img.onerror = () => finish(false);
+                setTimeout(() => finish(false), TIMEOUT);
+                img.src = url;
+            });
+
+            let done = 0, okCount = 0, cleared = 0;
+            const queue = list.slice();
+            const worker = async () => {
+                while (queue.length) {
+                    const tile = queue.shift();
+                    const url = shotUrl(tile.url);
+                    const good = await probe(url);
+                    if (good) {
+                        tile.bgImage = url;
+                        tile.autoColor = false;
+                        okCount++;
+                    } else {
+                        tile.bgImage = '';
+                        tile.autoColor = true;
+                        cleared++;
+                    }
+                    tile.updatedAt = Date.now();
+                    done++;
+                    if (done % 5 === 0 || done === list.length) {
+                        this.showStatus(this.tf('refreshShotsProgress', { done, total: list.length }), 'info');
+                    }
+                }
+            };
+
+            await Promise.all(Array.from({ length: Math.min(CONCURRENCY, list.length) }, worker));
+            await saveDataToIDB(data);
+            this.showStatus(this.tf('refreshShotsDone', { ok: okCount, cleared }), 'success');
+            if (btn) this._flashButton(btn, 'success');
+        } catch (e) {
+            logError('options.refreshAllTileBackgrounds', e.message);
+            this.showStatus(this.t('errPrefix') + e.message, 'error');
+            if (btn) this._flashButton(btn, 'error');
+        } finally {
+            if (btn) this._setButtonLoading(btn, false);
         }
     }
 

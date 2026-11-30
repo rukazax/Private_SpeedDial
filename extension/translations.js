@@ -11,6 +11,11 @@
 
 const translations = {
 en: {
+    downloadMobileApp: 'Download mobile app',
+    refreshBgShots: 'Refresh all tile backgrounds',
+    refreshShotsProgress: 'Refreshing backgrounds: {done}/{total}',
+    refreshShotsDone: 'Backgrounds updated: {ok} set, {cleared} kept as color',
+    refreshShotsNoData: 'No bookmarks with links found',
     searchBookmarks: 'Search bookmarks and notes...', searchWeb: 'Search web...',
     addTile: 'Add bookmark', theme: 'Theme', sync: 'Sync',
     settings: 'Settings', pinHeader: 'Collapse header', bgGallery: 'Background gallery',
@@ -148,6 +153,11 @@ en: {
     faviconGoogle: 'Google (external service)',
 },
 ru: {
+    downloadMobileApp: 'Скачать мобильное приложение',
+    refreshBgShots: 'Обновить все фоны закладок',
+    refreshShotsProgress: 'Обновление фонов: {done}/{total}',
+    refreshShotsDone: 'Фоны обновлены: поставлено {ok}, осталось цветом {cleared}',
+    refreshShotsNoData: 'Нет закладок со ссылками',
     searchBookmarks: 'Поиск по закладкам и заметкам...', searchWeb: 'Поиск в интернете...',
     addTile: 'Добавить закладку', theme: 'Тема', sync: 'Синхронизация',
     settings: 'Настройки', pinHeader: 'Свернуть шапку', bgGallery: 'Галерея фонов',
