@@ -1,0 +1,42 @@
+{
+  "version": "6.12.8",
+  "date": "2026-11-30",
+  "changes": {
+    "androidSyncModeButtons": "кнопки «Объединить / На сервер / С сервера» приведены к обычному размеру (flex: 0 0 auto, padding 11px 16px)",
+    "androidAutoInstall": "мост installApk в MainActivity: DownloadManager + системный установщик, разрешение REQUEST_INSTALL_PACKAGES",
+    "projectUiHook": "на Android кнопка «Обновить» вызывает AndroidHost.installApk, иначе открывает ссылку"
+  },
+  "build": {
+    "method": "aapt2 compile/link, javac, d8, zipalign, apksigner (debug key)",
+    "artifact": "Private-SpeedDial-test.apk",
+    "sizeMb": 3.6,
+    "signedWith": "~/.android/debug.keystore (не для релиза)",
+    "reproducibleFromRepo": false,
+    "reason": "в репозитории отсутствуют android-*.js шимы и gradle-проект; собрано объединением шимов из опубликованного APK с исходниками"
+  },
+  "staticVerification": {
+    "optionsCssHasBlock": true,
+    "optionsCssFlexAuto": true,
+    "dexHasInstallApk": true,
+    "dexHasUnknownSourcesIntent": true,
+    "manifestPermissions": ["android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"],
+    "versionName": "6.12.7 (в тестовой сборке на момент проверки)"
+  },
+  "emulator": {
+    "device": "emulator-5554, Android 15",
+    "install": "ok",
+    "launch": "без исключений после исправления registerReceiver (RECEIVER_NOT_EXPORTED)",
+    "screenshot": "чёрный экран",
+    "baseline": "опубликованный APK 6.10.3 на этом же эмуляторе тоже даёт чёрный экран — ограничение эмулятора"
+  },
+  "checks": {
+    "syncShared": "ok",
+    "unitTests": 20,
+    "unitTestsFailed": 0,
+    "storePackage": "Private-SpeedDial-WebStore-6.12.8.zip"
+  },
+  "notDone": {
+    "uiParity": "двухстрочная полоса папок, стрелки заметок, панель инструментов в Android-слой не перенесены — нужны отсутствующие в репозитории шимы",
+    "releaseApk": "боевой APK не собран: нет ключа подписи проекта"
+  }
+}

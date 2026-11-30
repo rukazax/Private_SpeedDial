@@ -87,7 +87,14 @@
                     { label: tr('projectUpdate'), value: 'update', variant: 'primary' }
                 ]);
                 if (choice === 'skip') await send('projectSkipUpdate', { tag: update.tag });
-                else if (choice === 'update') open(update.download);
+                else if (choice === 'update') {
+                    /* v6.12.8: в APK обновление скачивается и ставится внутри приложения */
+                    const host = globalThis.AndroidHost;
+                    if (platform === 'android' && host && typeof host.installApk === 'function') {
+                        try { host.installApk(update.download); return; } catch (_) { /* ниже откроем ссылку */ }
+                    }
+                    open(update.download);
+                }
             };
             timer = setInterval(attempt, 1500); document.addEventListener('visibilitychange', attempt); await attempt();
         } catch (_) { /* Offline / worker restart must not interrupt normal use. */ }

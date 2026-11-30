@@ -1,6 +1,7 @@
 package su.econa.speeddial;
 
 import android.app.*;
+import android.app.DownloadManager;
 import android.os.*;
 import android.content.*;
 import android.net.Uri;
@@ -30,6 +31,9 @@ public class MainActivity extends Activity {
     ValueCallback<Uri[]> fileCallback;
     byte[] exportBytes;
     String exportName;
+    /* v6.12.8: id загрузки APK обновления и приёмник её завершения */
+    long pendingApkDownload = -1;
+    BroadcastReceiver apkReceiver;
     final ExecutorService io = Executors.newFixedThreadPool(4);
     final Map<String, Call> connections = new ConcurrentHashMap<>();
     final OkHttpClient client = new OkHttpClient.Builder().followRedirects(false).followSslRedirects(false).connectTimeout(15,TimeUnit.SECONDS).readTimeout(30,TimeUnit.SECONDS).build();
@@ -53,6 +57,18 @@ public class MainActivity extends Activity {
         bg.loadUrl(ORIGIN + "android-background.html");
         ui.loadDataWithBaseURL(ORIGIN, "<body style='background:#101720;color:#eee;font:18px sans-serif;padding:24px'>Private Speed Dial…</body>", "text/html", "UTF-8", null);
         readShare(getIntent());
+        apkReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+                if (id == -1 || id != pendingApkDownload) return;
+                installDownloadedApk(id);
+            }
+        };
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(apkReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(apkReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+        }
         WebView.setWebContentsDebuggingEnabled(DEBUG_WEBVIEW);
     }
 
@@ -163,7 +179,31 @@ public class MainActivity extends Activity {
             }
         }
     }
-    @Override protected void onDestroy() { ui.destroy(); bg.destroy(); io.shutdownNow(); for(Call c:connections.values()) c.cancel(); super.onDestroy(); }
+    @Override protected void onDestroy() { try { if (apkReceiver != null) unregisterReceiver(apkReceiver); } catch (Exception ignored) {} ui.destroy(); bg.destroy(); io.shutdownNow(); for(Call c:connections.values()) c.cancel(); super.onDestroy(); }
+
+    /* v6.12.8: установка скачанного APK обновления.
+       DownloadManager отдаёт content://-адрес, поэтому FileProvider не нужен. */
+    void installDownloadedApk(long id) {
+        try {
+            DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            Uri apk = dm.getUriForDownloadedFile(id);
+            if (apk == null) { toastMessage("Не удалось открыть установщик обновления"); return; }
+            Intent view = new Intent(Intent.ACTION_VIEW);
+            view.setDataAndType(apk, "application/vnd.android.package-archive");
+            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(view);
+        } catch (Exception e) {
+            toastMessage("Не удалось открыть установщик обновления");
+        }
+    }
+
+    void toastMessage(final String text) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try { Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
+            }
+        });
+    }
 
     class Bridge {
         final WebView view; final boolean background;
@@ -243,6 +283,26 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void openUrl(String url) { open(url); }
+        /* v6.12.8: скачивание и установка обновления из GitHub прямо из приложения */
+        @JavascriptInterface public void installApk(String url) {
+            if (url == null || url.isEmpty()) return;
+            try {
+                if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                    Intent allow = new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+                    allow.setData(Uri.parse("package:" + getPackageName()));
+                    allow.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(allow);
+                }
+                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                request.setMimeType("application/vnd.android.package-archive");
+                request.setTitle("Private Speed Dial");
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                pendingApkDownload = dm.enqueue(request);
+            } catch (Exception e) {
+                toastMessage("Не удалось начать загрузку обновления");
+            }
+        }
         @JavascriptInterface public String currentUrl() { return ORIGIN+"newtab.html"; }
         @JavascriptInterface public int primaryScreenWidth() {
             DisplayManager manager=(DisplayManager)getSystemService(DISPLAY_SERVICE);
