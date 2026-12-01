@@ -278,12 +278,15 @@ if (typeof SettingsPage !== 'undefined') {
 
         el.addEventListener('scroll', update);
         window.addEventListener('resize', update);
+        try { new ResizeObserver(update).observe(el); } catch (e) {}
+        document.addEventListener('toggle', update, true);
+        document.addEventListener('click', () => setTimeout(update, 120), true);
         setTimeout(update, 250);
         setTimeout(update, 900);
     };
 
     const initNotes = () => {
-        mkArrows(document.getElementById('notesFoldersBar'));
+        /* v6.12.15: стрелки только у списка заметок — полоса папок не скроллится вертикально */
         mkArrows(document.getElementById('notesList'));
     };
 

@@ -938,3 +938,52 @@ body.android-settings .container::before {
     background: rgba(255, 255, 255, .04) !important;
     transform: scale(.985);
 }
+
+/* Карточки заметок: заголовок и превью не наезжают друг на друга */
+.note-item {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px !important;
+    min-height: 44px;
+    height: auto !important;
+    overflow: hidden;
+}
+
+.note-item .note-title,
+.note-item .note-heading {
+    font-size: var(--fs-control) !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-item .note-preview,
+.note-item .note-content,
+.note-item .note-text,
+.note-item small {
+    font-size: var(--fs-caption) !important;
+    line-height: 1.35 !important;
+    color: var(--ui-text-2) !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 2.7em;
+}
+
+/* Чипы папок заметок в шторке — как остальные чипы */
+#androidNotes .note-folder-tab,
+#androidNotes .folder-tab {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    border-radius: var(--ctl-radius) !important;
+    font-size: var(--fs-control) !important;
+}
+
+/* откат: правка положения элементов карточек скрывала текст */
