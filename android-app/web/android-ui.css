@@ -664,3 +664,139 @@ small, .hint, .android-drawer small { font-size: var(--fs-caption) !important; }
     font-size: var(--fs-control) !important;
     border-radius: var(--ctl-radius) !important;
 }
+/* ================= v6.12.12: компактная шапка и единый стиль ================= */
+#androidTopRow.android-top-row {
+    min-height: 56px !important;
+    height: 56px !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    align-items: center;
+    overflow: visible !important;
+    background: color-mix(in srgb, var(--ui-surface-1) 92%, transparent) !important;
+    backdrop-filter: blur(18px);
+    border-bottom: none !important;
+}
+
+#androidTopRow .folders-bar-wrap { padding: 0 !important; }
+#androidTopRow .folders-bar { padding: 0 12px 0 2px !important; gap: 6px !important; }
+
+#androidTopRow .folder-tab,
+#androidTopRow .note-folder-tab {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: var(--fs-control) !important;
+    border-radius: var(--ctl-radius) !important;
+}
+
+.android-menu-button, #androidTopRow .add-folder-button {
+    width: 40px !important; height: 40px !important;
+    min-width: 40px !important; min-height: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: var(--ctl-radius) !important;
+}
+
+/* Вторая строка: вплотную к первой, полупрозрачная */
+.android-subfolders {
+    position: fixed !important;
+    left: 0; right: 0;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 2px 10px !important;
+    gap: 6px !important;
+    display: none;
+    align-items: center;
+    background: rgba(18, 23, 29, .72) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06) !important;
+    overflow-x: auto;
+    z-index: 39;
+}
+
+.android-subfolders.visible { display: flex; }
+
+.android-subfolders .folder-tab {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: var(--fs-control) !important;
+    border-radius: var(--ctl-radius) !important;
+}
+
+/* ---------- Меню: тот же язык ---------- */
+.android-drawer {
+    width: min(360px, 88vw) !important;
+    padding: 14px !important;
+    background: color-mix(in srgb, var(--ui-surface-1) 96%, transparent) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-right: 1px solid var(--ui-stroke);
+    border-radius: 0 20px 20px 0;
+}
+
+.android-drawer-heading { font-size: 18px !important; font-weight: 650 !important; }
+.android-drawer input { height: 40px !important; min-height: 40px !important; font-size: var(--fs-control) !important; }
+
+/* ---------- Заметки: те же размеры и поверхности ---------- */
+.notes-sidebar, .notes-panel, .notes-folders-bar, .notes-list {
+    background: color-mix(in srgb, var(--ui-surface-1) 94%, transparent) !important;
+    border-color: var(--ui-stroke) !important;
+}
+
+.note-item, .note-folder-tab, .note-card {
+    border-radius: var(--ctl-radius) !important;
+    font-size: var(--fs-control) !important;
+    font-family: var(--font-ui) !important;
+}
+
+.note-item, .note-card { min-height: 44px; padding: 8px 10px !important; }
+.note-item .note-title, .note-card .note-title { font-size: var(--fs-control) !important; font-weight: 600 !important; }
+.note-item .note-preview, .note-card .note-preview, .note-item small { font-size: var(--fs-caption) !important; color: var(--ui-text-2) !important; }
+.note-folder-tab { height: 36px !important; min-height: 36px !important; padding: 0 12px !important; }
+
+.notes-scroll-btn, .folder-scroll-btn {
+    width: 36px !important; height: 36px !important;
+    min-width: 36px !important; min-height: 36px !important;
+    border-radius: var(--ctl-radius) !important;
+    background: rgba(25, 32, 40, .9) !important;
+    border: 1px solid var(--ui-stroke) !important;
+}
+
+/* ---------- Настройки: та же ширина, что у меню ---------- */
+body.android-settings .container {
+    width: min(360px, 100vw) !important;
+    max-width: min(360px, 100vw) !important;
+    border-radius: 0 20px 20px 0 !important;
+    background: color-mix(in srgb, var(--ui-surface-1) 96%, transparent) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+/* ---------- Модальные окна и подсказки ---------- */
+.dialog-box { border-radius: 18px 18px 0 0 !important; }
+.dialog-box h3 { font-size: 18px !important; }
+.context-menu, .android-context-menu {
+    border-radius: var(--ctl-radius) !important;
+    background: rgba(25, 32, 40, .96) !important;
+    border: 1px solid var(--ui-stroke) !important;
+    font-size: var(--fs-control) !important;
+}
+/* Контейнер контента не должен обрезать первую строку плиток */
+body.android-home .content-area,
+body.android-home .main-content {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+body.android-home .speed-dial-grid {
+    padding-top: 4px !important;
+    align-content: start;
+}
+/* Отступ контента через margin, а не padding тела: так сдвигается и внутренний скроллер */
+body.android-home { padding-top: 0 !important; }
+body.android-home .main-content {
+    margin-top: var(--android-top-offset, 100px) !important;
+    padding-top: 0 !important;
+}

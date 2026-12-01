@@ -152,11 +152,11 @@ if (typeof SettingsPage !== 'undefined') {
         const top = document.getElementById('androidTopRow');
         const sub = document.getElementById('androidSubfolders');
         if (!top) return;
-        const topH = top.offsetHeight || 76;
+        const topH = top.offsetHeight || 56;
         const subVisible = sub && sub.classList.contains('visible');
         if (sub) sub.style.top = topH + 'px';
-        const total = topH + (subVisible ? (sub.offsetHeight || 52) : 0);
-        document.documentElement.style.setProperty('--android-top-offset', (total + 16) + 'px');
+        const total = topH + (subVisible ? (sub.offsetHeight || 38) : 0);
+        document.documentElement.style.setProperty('--android-top-offset', (total + 4) + 'px');
     };
 
     const layout = () => {
