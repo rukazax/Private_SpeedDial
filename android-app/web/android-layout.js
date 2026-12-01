@@ -48,28 +48,79 @@ if (typeof SpeedDial !== 'undefined') {
     document.getElementById('sidebarResizer')?.remove();
     document.getElementById('addNote').dataset.i18n='noteAddShort';
     document.getElementById('addNote').dataset.i18nAria='addNote';
-    /* v6.12.9: сетка подстраивается под текущую ширину окна.
-       Колонки: только целое число, которое гарантированно влезает по ширине.
-       Раньше количество колонок считалось от ширины внешнего экрана. */
+    /* v6.12.10: число колонок настраивается.
+       По умолчанию авто: 4 на сложенном телефоне, 8 на развёрнутом складном.
+       Значение из настроек (3..8) фиксирует число колонок на любом экране. */
+    let columnsPref='auto';
     const updateWidth=()=>{
-        const gap=12, pad=32, minTile=140, maxColumns=8;
+        const gap=12, pad=32;
         const width=innerWidth||document.documentElement.clientWidth||360;
         const usable=Math.max(200, width-pad);
-        let columns=Math.floor((usable+gap)/(minTile+gap));
-        columns=Math.max(2, Math.min(maxColumns, columns));
-        const tile=Math.max(1, Math.floor((usable-gap*(columns-1))/columns));
+        let columns;
+        if(/^[3-8]$/.test(String(columnsPref))) columns=Number(columnsPref);
+        else if(width>=600) columns=8;
+        else columns=4;
+        const tile=Math.max(64, Math.floor((usable-gap*(columns-1))/columns));
         const style=document.documentElement.style;
         style.setProperty('--android-tile-width',tile+'px');
         style.setProperty('--android-columns',String(columns));
         document.body.classList.toggle('android-wide', width>=600);
+        document.body.classList.toggle('android-compact', width<600);
         document.body.dataset.androidColumns=String(columns);
         document.body.dataset.androidWidth=String(width);
     };
+    const loadColumnsPref=()=>{
+        try{
+            api.storage.sync.get('androidColumns',function(r){
+                columnsPref=(r&&r.androidColumns)||'auto';
+                updateWidth();
+            });
+        }catch(e){updateWidth();}
+    };
+    try{
+        api.storage.onChanged.addListener(function(changes){
+            if(changes&&changes.androidColumns){
+                columnsPref=changes.androidColumns.newValue||'auto';
+                updateWidth();
+            }
+        });
+    }catch(e){}
+    /* v6.12.10: плотность плиток задаётся напрямую, без войны специфичностей CSS.
+       При 7-8 колонках остаются иконка и одна строка подписи, домен скрывается. */
+    const applyDensity=()=>{
+        const dense=Number(document.body.dataset.androidColumns||0)>=7;
+        const tiles=document.querySelectorAll('.tile');
+        for(let i=0;i<tiles.length;i++){
+            const t=tiles[i];
+            const title=t.querySelector('.tile-title');
+            const url=t.querySelector('.tile-url,.tile-domain');
+            const icon=t.querySelector('.tile-icon');
+            if(dense){
+                if(title){title.style.fontSize='9.5px';title.style.lineHeight='1.15';title.style.webkitLineClamp='1';}
+                if(url) url.style.display='none';
+                if(icon){icon.style.width='30px';icon.style.height='30px';icon.style.marginBottom='3px';}
+            }else{
+                if(title){title.style.fontSize='';title.style.lineHeight='';title.style.webkitLineClamp='';}
+                if(url) url.style.display='';
+                if(icon){icon.style.width='';icon.style.height='';icon.style.marginBottom='';}
+            }
+        }
+    };
+    let densityTimer=null;
+    const scheduleDensity=()=>{
+        if(densityTimer) clearTimeout(densityTimer);
+        densityTimer=setTimeout(applyDensity,60);
+    };
+    try{
+        new MutationObserver(scheduleDensity).observe(document.body,{childList:true,subtree:true});
+    }catch(e){}
     window.addEventListener('resize',updateWidth);
     window.addEventListener('orientationchange',()=>setTimeout(updateWidth,150));
     if (window.visualViewport) window.visualViewport.addEventListener('resize',updateWidth);
     try { new ResizeObserver(updateWidth).observe(document.documentElement); } catch (e) {}
+    loadColumnsPref();
     updateWidth();
+    scheduleDensity();
     document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')shut();});
     const originalSwitchFolder=SpeedDial.prototype.switchFolder;
     SpeedDial.prototype.switchFolder=function(...args){const result=originalSwitchFolder.apply(this,args);shut();return result;};
@@ -85,3 +136,88 @@ if (typeof SettingsPage !== 'undefined') {
     const hash=location.hash;
     if(hash){const target=document.querySelector(hash);const section=target?.closest('details');if(section)section.open=true;}
 }
+
+/* ================= v6.12.10: вторая строка подпапок =================
+   Верхняя строка показывает только корневые папки, вторая — подпапки
+   открытой ветки. Высота фиксированной шапки синхронизируется с отступом. */
+(function androidSubfolders(){
+    if (typeof SpeedDial === 'undefined') return;
+    const origInit = SpeedDial.prototype.init;
+    SpeedDial.prototype.init = function(){
+        globalThis.__sd = this;
+        return origInit.apply(this, arguments);
+    };
+
+    const syncHeaderPadding = () => {
+        const top = document.getElementById('androidTopRow');
+        const sub = document.getElementById('androidSubfolders');
+        if (!top) return;
+        const topH = top.offsetHeight || 76;
+        const subVisible = sub && sub.classList.contains('visible');
+        if (sub) sub.style.top = topH + 'px';
+        const total = topH + (subVisible ? (sub.offsetHeight || 52) : 0);
+        document.documentElement.style.setProperty('--android-top-offset', (total + 8) + 'px');
+    };
+
+    const layout = () => {
+        const sd = globalThis.__sd;
+        const top = document.getElementById('androidTopRow');
+        const bar = document.getElementById('foldersBar');
+        if (!sd || !top || !bar) return;
+
+        let sub = document.getElementById('androidSubfolders');
+        if (!sub) {
+            sub = document.createElement('div');
+            sub.id = 'androidSubfolders';
+            sub.className = 'android-subfolders';
+            top.parentNode.insertBefore(sub, top.nextSibling);
+        }
+
+        const folders = sd.folders || [];
+        const byId = new Map(folders.map(f => [f.id, f]));
+
+        const chips = Array.from(bar.querySelectorAll('.folder-tab'));
+        chips.forEach(chip => {
+            const f = byId.get(chip.dataset.folderId);
+            chip.dataset.isChild = (f && f.parentId) ? '1' : '0';
+        });
+
+        const active = sd.currentFolder;
+        const act = active && active !== 'all' ? byId.get(active) : null;
+        const rootId = act ? (act.parentId || act.id) : null;
+        const kids = rootId ? folders.filter(f => f.parentId === rootId) : [];
+
+        sub.innerHTML = '';
+        if (!kids.length) {
+            sub.classList.remove('visible');
+            syncHeaderPadding();
+            return;
+        }
+
+        kids.forEach(f => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'folder-tab' + (f.id === active ? ' active' : '');
+            b.textContent = f.name;
+            b.dataset.folderId = f.id;
+            b.onclick = () => {
+                try { sd.switchFolder(f.id); } catch (e) {}
+                setTimeout(layout, 80);
+            };
+            sub.appendChild(b);
+        });
+
+        sub.classList.add('visible');
+        syncHeaderPadding();
+    };
+
+    let timer = null;
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(layout, 70); };
+
+    window.addEventListener('resize', schedule);
+    document.addEventListener('click', () => setTimeout(schedule, 140), true);
+    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    document.addEventListener('DOMContentLoaded', () => { schedule(); setTimeout(schedule, 500); });
+    setTimeout(layout, 900);
+    setTimeout(syncHeaderPadding, 1200);
+})();

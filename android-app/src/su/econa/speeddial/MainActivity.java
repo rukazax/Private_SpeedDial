@@ -90,6 +90,8 @@ public class MainActivity extends Activity {
                 try {
                     String mime = path.endsWith(".js") ? "application/javascript" : path.endsWith(".css") ? "text/css" : path.endsWith(".html") ? "text/html" : path.endsWith(".json") ? "application/json" : path.endsWith(".png") ? "image/png" : "image/jpeg";
                     Map<String,String> headers = new HashMap<>();
+                headers.put("Cache-Control", "no-cache, no-store, must-revalidate");
+                headers.put("Pragma", "no-cache");
                     headers.put("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: http: data: blob:; connect-src 'self' https: http: data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'");
                     return new WebResourceResponse(mime, "UTF-8", 200, "OK", headers, getAssets().open("www/" + path));
                 } catch(Exception e) { return denied(); }

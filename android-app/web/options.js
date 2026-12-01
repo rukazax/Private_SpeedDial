@@ -156,6 +156,14 @@ class SettingsPage {
         
         this.setValue('bgRotateMode', this.settings.bgRotateMode || 'sequential');
         this.setValue('folderMaxDepth', this.settings.folderMaxDepth || 5);
+        this.setValue('androidColumns', this.settings.androidColumns || 'auto');
+        const colsSel = document.getElementById('androidColumns');
+        if (colsSel) colsSel.onchange = () => {
+            const value = colsSel.value || 'auto';
+            this.settings.androidColumns = value;
+            try { api.storage.sync.set({ androidColumns: value }); } catch (e) {}
+            this.showStatus('Плиток в ряд: ' + (value === 'auto' ? 'авто' : value), 'info');
+        };
         this.setValue('folderDefaultColor', this.settings.folderDefaultColor || '#667eea');
         this.setValue('noteFolderDefaultColor', this.settings.noteFolderDefaultColor || '#667eea');
 
@@ -896,6 +904,7 @@ class SettingsPage {
         
         s.bgRotateInterval = parseInt(document.getElementById('bgRotateInterval')?.value) || 30;
         s.folderMaxDepth = parseInt(document.getElementById('folderMaxDepth')?.value) || 5;
+        s.androidColumns = document.getElementById('androidColumns')?.value || 'auto';
 
         s.autoSync = document.getElementById('autoSync')?.checked ?? true;
 

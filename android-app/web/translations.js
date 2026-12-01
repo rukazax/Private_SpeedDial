@@ -69,7 +69,7 @@ en: {
     /* v6.9.0: context menu */
     
     /* v6.9.0: options */
-    settingsTitle: 'Private Speed Dial Settings',
+    settingsTitle: 'P.S.D. Settings',
     secSync: 'Synchronization settings', chooseService: 'Choose a service:',
     loginLabel: 'Login:', encKeyLabel: 'Sync encryption key:',
     encKeyHint: 'Use the same key on all devices. If you change it, data must be uploaded again.',
@@ -202,7 +202,7 @@ ru: {
     
     
     
-    settingsTitle: 'Настройки Private Speed Dial',
+    settingsTitle: 'Настройки P.S.D.',
     secSync: 'Настройки синхронизации', chooseService: 'Выберите сервис:',
     loginLabel: 'Логин:', encKeyLabel: 'Ключ шифрования синхронизации:',
     encKeyHint: 'Используйте тот же ключ на всех устройствах. При смене ключа данные нужно будет загрузить заново.',
