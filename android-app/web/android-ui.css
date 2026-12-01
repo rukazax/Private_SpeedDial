@@ -1095,3 +1095,11 @@ body.android-settings .container::before {
     min-width: 40px !important; min-height: 40px !important;
     border-radius: var(--ctl-radius) !important;
 }
+
+/* v6.12.18: плавающая иконка массовых действий убрана с экрана спиддайла.
+   Массовые действия доступны из меню под тремя линиями, панель — пункт «Инструменты». */
+#proToolsFab,
+.pro-fab,
+#proPanelFab {
+    display: none !important;
+}
