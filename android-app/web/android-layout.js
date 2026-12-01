@@ -37,8 +37,7 @@ if (typeof SpeedDial !== 'undefined') {
     item('androidAddTile','addTile',sd=>sd.showAddTileModal());
     item('androidSync','sync',sd=>sd.syncWithServer());
     item('androidSettings','settings',()=>chrome.runtime.sendMessage({action:'openOptionsAsPopup'}));
-    item('androidProfile','profile',()=>AndroidHost.openUrl(chrome.runtime.getURL('options.html')+'#profilesTable'));
-    item('androidTheme','switchTheme',sd=>sd.toggleTheme());
+        item('androidTheme','switchTheme',sd=>sd.toggleTheme());
     item('androidBackground','appearanceMenu',sd=>sd.openBackgroundGallery());
     item('androidBrowserExtension','projectInstallExtension',()=>AndroidHost.openUrl(SpeedDialProject.browserExtension));
     document.body.append(shade,drawer,top);
@@ -220,4 +219,74 @@ if (typeof SettingsPage !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => { schedule(); setTimeout(schedule, 500); });
     setTimeout(layout, 900);
     setTimeout(syncHeaderPadding, 1200);
+})();
+/* ================= v6.12.13: «+» в сетке, стрелки заметок ================= */
+(function androidExtras(){
+    const sdRef = () => window._speedDial;
+
+    /* Плитка «+» в конце сетки — открывает добавление закладки */
+    const ensureAddTile = () => {
+        const grid = document.getElementById('speedDialGrid');
+        if (!grid || grid.querySelector('.add-tile')) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile add-tile';
+        b.setAttribute('aria-label', 'Добавить закладку');
+        b.innerHTML = '<div class="tile-icon">+</div>';
+        b.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            const sd = sdRef();
+            if (sd && typeof sd.showAddTileModal === 'function') sd.showAddTileModal();
+        });
+        grid.appendChild(b);
+    };
+
+    try { new MutationObserver(() => ensureAddTile()).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    setTimeout(ensureAddTile, 500);
+    setTimeout(ensureAddTile, 1500);
+
+    /* Стрелки прокрутки для колонки папок заметок и списка заметок */
+    const mkArrows = (el) => {
+        if (!el || el.dataset.androidArrows === '1') return;
+        const wrap = el.parentElement;
+        if (!wrap) return;
+        el.dataset.androidArrows = '1';
+        wrap.classList.add('android-scroll-wrap');
+
+        const make = (dir) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'android-notes-arrow ' + (dir < 0 ? 'up' : 'down');
+            b.textContent = dir < 0 ? '▲' : '▼';
+            b.addEventListener('click', () => {
+                el.scrollTop = Math.max(0, Math.min(el.scrollHeight, el.scrollTop + dir * Math.round(el.clientHeight * 0.8)));
+                update();
+            });
+            wrap.appendChild(b);
+            return b;
+        };
+
+        const up = make(-1);
+        const down = make(1);
+
+        const update = () => {
+            const overflow = el.scrollHeight > el.clientHeight + 4;
+            up.style.display = down.style.display = overflow ? 'flex' : 'none';
+            up.disabled = !overflow || el.scrollTop <= 1;
+            down.disabled = !overflow || el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+        };
+
+        el.addEventListener('scroll', update);
+        window.addEventListener('resize', update);
+        setTimeout(update, 250);
+        setTimeout(update, 900);
+    };
+
+    const initNotes = () => {
+        mkArrows(document.getElementById('notesFoldersBar'));
+        mkArrows(document.getElementById('notesList'));
+    };
+
+    setTimeout(initNotes, 800);
+    try { new MutationObserver(() => setTimeout(initNotes, 100)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();

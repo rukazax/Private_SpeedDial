@@ -800,3 +800,115 @@ body.android-home .main-content {
     margin-top: var(--android-top-offset, 100px) !important;
     padding-top: 0 !important;
 }
+/* ================= v6.12.13 ================= */
+
+/* Плитка «+» — та же геометрия, что у закладок */
+.tile.add-tile {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25, 32, 40, .9) !important;
+    border: 1px dashed rgba(255, 255, 255, .22) !important;
+    color: var(--ui-text-2) !important;
+    box-shadow: none !important;
+}
+
+.tile.add-tile .tile-icon {
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 26px !important;
+    font-weight: 400 !important;
+    color: var(--ui-text-2) !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+/* Стрелки прокрутки заметок */
+.android-scroll-wrap { position: relative !important; }
+
+.android-notes-arrow {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px !important;
+    border: 1px solid var(--ui-stroke) !important;
+    background: rgba(25, 32, 40, .92) !important;
+    color: var(--ui-text-2) !important;
+    font-size: 11px !important;
+}
+
+.android-notes-arrow.up { top: 2px; }
+.android-notes-arrow.down { bottom: 2px; }
+.android-notes-arrow:disabled { opacity: .35; }
+
+/* Настройки — шторка снизу, как «Добавить закладку» */
+body.android-settings {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    padding: 0 !important;
+    min-height: 100dvh;
+    background: rgba(4, 8, 12, .55) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+body.android-settings .container {
+    width: min(520px, 100vw) !important;
+    max-width: min(520px, 100vw) !important;
+    max-height: 88vh;
+    overflow-y: auto;
+    margin: 0 !important;
+    padding: var(--ui-4) !important;
+    border: none !important;
+    border-top: 1px solid var(--ui-stroke) !important;
+    border-radius: 18px 18px 0 0 !important;
+    background: var(--ui-surface-2) !important;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .45);
+}
+
+body.android-settings .container::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+}
+
+/* Пункты меню-шторки — строки без рамок (перекрываем общую базу кнопок) */
+.android-menu-item,
+.android-drawer .android-menu-item {
+    display: flex !important;
+    align-items: center;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 10px 8px !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 12px !important;
+    color: var(--ui-text-1) !important;
+    font-size: var(--fs-body) !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+}
+
+.android-menu-item:active { background: rgba(255, 255, 255, .06) !important; }
+
+.android-drawer { gap: 2px; }
+.android-drawer .android-drawer-heading { padding: 2px 8px 10px !important; }
