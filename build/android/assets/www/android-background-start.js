@@ -1,1 +1,0 @@
-__startBackground().catch(e=>console.error("Android bootstrap: "+e.message));
