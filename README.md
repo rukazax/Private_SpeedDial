@@ -132,6 +132,16 @@ flowchart LR
 
 [Подробности алгоритма и инструкция выпуска](docs/UPDATES.md).
 
+## Подпись и сборка Android
+
+APK собирается без Gradle: `python tools/build-android.py`. Релизный ключ подписи хранится в
+приватном репозитории [rukazax/key](https://github.com/rukazax/key) — keystore
+`speeddial-release.keystore`, алиас `speeddial`, отпечаток SHA-256 `FF:3B:91:…:E4:87`.
+Инструкция, переменные окружения и правила выпуска: [docs/ANDROID-SIGNING.md](docs/ANDROID-SIGNING.md).
+
+> Пользователям версии 6.10.3 нужно один раз переустановить приложение: 6.12.8 подписана новым
+> ключом, и Android не принимает обновление поверх старой подписи.
+
 ## Документация и разработка
 
 - [Установка, закладки, заметки, профили, перенос данных](docs/USER-GUIDE.md)
