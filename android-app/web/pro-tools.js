@@ -689,26 +689,19 @@
 
         /* --- массовые операции --- */
         section(body, 'Массовые операции', 'Выделите плитки на экране и примените действие ко всем сразу.');
-        const bRow = row(body);
-        btn(bRow, bulk.on ? 'Выйти из режима выделения' : 'Включить режим выделения', () => {
-            ov.style.display = 'none';
-            PRO.setBulkMode(!bulk.on);
-        }, true);
-        btn(bRow, 'Отметить плитки текущей папки', () => {
-            const ids = new Set();
-            const folder = a.currentFolder;
-            (a.tiles || []).forEach(t => {
-                if (folder === 'all' || t.folderId === folder) ids.add(t.id);
-            });
-            bulk.sel.clear();
-            ids.forEach(id => bulk.sel.add(id));
-            PRO.setBulkMode(true);
-            PRO.repaintSelection();
-            ov.style.display = 'none';
-        });
-
-        /* --- уборка --- */
-        section(body, 'Уборка', 'Дубли определяются по нормализованному адресу: без www, слэша и меток UTM.');
+        /* v6.12.17: массовые операции перенесены в меню под тремя линиями */
+PRO.markCurrentFolder = function () {
+    const ids = new Set();
+    const folder = a.currentFolder;
+    (a.tiles || []).forEach(t => {
+        if (folder === 'all' || t.folderId === folder) ids.add(t.id);
+    });
+    bulk.sel.clear();
+    ids.forEach(id => bulk.sel.add(id));
+    PRO.setBulkMode(true);
+    PRO.repaintSelection();
+};
+section(body, 'Уборка', 'Дубли определяются по нормализованному адресу: без www, слэша и меток UTM.');
         const scanRow = row(body);
         const scanResult = document.createElement('div');
         scanResult.className = 'pro-list';

@@ -317,3 +317,35 @@ if (typeof SettingsPage !== 'undefined') {
     setTimeout(add, 1800);
     try { new MutationObserver(() => setTimeout(add, 120)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
+/* v6.12.17: массовые действия — пунктами в меню под тремя линиями */
+(function androidBulkItems(){
+    const add = () => {
+        if (document.getElementById('androidBulkSelect')) return;
+        const actions = document.querySelector('.android-menu-item')?.parentElement;
+        if (!actions) return;
+
+        const mk = (id, text, handler) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.id = id;
+            b.className = 'android-menu-item';
+            b.textContent = text;
+            b.onclick = () => {
+                const close = document.querySelector('.android-drawer-close');
+                if (close) close.click();
+                try { handler(); } catch (e) { console.error('bulk', e); }
+            };
+            actions.appendChild(b);
+        };
+
+        mk('androidBulkSelect', 'Режим выделения', () => {
+            if (window.PSPro && PSPro.setBulkMode) PSPro.setBulkMode(true);
+        });
+        mk('androidBulkFolder', 'Отметить плитки папки', () => {
+            if (window.PSPro && PSPro.markCurrentFolder) PSPro.markCurrentFolder();
+        });
+    };
+    setTimeout(add, 900);
+    setTimeout(add, 2000);
+    try { new MutationObserver(() => setTimeout(add, 150)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
