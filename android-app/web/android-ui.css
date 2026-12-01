@@ -1,8 +1,6 @@
 /* Private Speed Dial — Android UI 6.12.9
-   Единый дизайн-слой: сетка 8pt, касания не меньше 48px, тональные поверхности,
-   типографическая шкала и нижние шторки вместо центрированных диалогов.
-   Опирается на Apple HIG (44×44pt, шаг 4/8/12/16/20/24) и Material 3
-   (тональные уровни, радиусы, тихая типографика). */
+   Дизайн-слой: сетка 8pt, цели касания 44-48px, тональные поверхности,
+   типографическая шкала, нижние шторки. Опирается на Apple HIG и Material 3. */
 
 :root {
     --ui-1: 4px;  --ui-2: 8px;  --ui-3: 12px; --ui-4: 16px; --ui-5: 24px; --ui-6: 32px;
@@ -21,7 +19,6 @@
     --ui-stroke-strong: rgba(255, 255, 255, .14);
     --ui-accent: #2ec4b6;
     --ui-accent-soft: rgba(46, 196, 182, .14);
-    --ui-danger: #f2727f;
     --ui-font-title: 28px;
     --ui-font-headline: 20px;
     --ui-font-body: 15px;
@@ -29,17 +26,27 @@
     --ui-font-caption: 12px;
 }
 
-/* ---------- Каркас ---------- */
-body.android-wide { --ui-font-title: 32px; }
+/* Каркас: шапка фиксирована сверху (android-layout.js вставляет её в конец body,
+   поэтому sticky не работает — компенсируем отступом контента). */
+body.android-home { padding-top: 64px !important; }
 
-.android-top {
-    position: sticky; top: 0; z-index: 30;
+#androidTopRow.android-top-row {
+    position: fixed !important;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
     display: flex; align-items: center; gap: var(--ui-2);
-    min-height: 56px; padding: var(--ui-2) var(--ui-3);
-    background: color-mix(in srgb, var(--ui-surface-1) 92%, transparent);
+    min-height: 64px; height: 64px; padding: var(--ui-2) var(--ui-3);
+    background: color-mix(in srgb, var(--ui-surface-1) 94%, transparent);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--ui-stroke);
 }
+
+#androidTopRow .folders-bar-wrap {
+    flex: 1 1 auto; min-width: 0;
+    padding: 0 !important; background: transparent !important; border: none !important;
+}
+
+#androidTopRow .folders-bar { padding: 0 !important; gap: var(--ui-2); }
 
 .android-menu-button {
     width: var(--ui-touch); height: var(--ui-touch); flex: 0 0 var(--ui-touch);
@@ -47,61 +54,62 @@ body.android-wide { --ui-font-title: 32px; }
     border: 1px solid var(--ui-stroke); color: var(--ui-text-1);
 }
 
-/* ---------- Полоса папок ---------- */
-.folders-bar-wrap { padding: 0; background: transparent; border: none; }
-.folders-bar {
-    gap: var(--ui-2);
-    padding: var(--ui-2) var(--ui-3);
-    scroll-padding-inline: var(--ui-3);
-}
-
-.folder-tab,
-.note-folder-tab {
-    height: 36px; min-height: 36px;
-    padding: 0 var(--ui-4);
-    border-radius: var(--ui-radius-chip);
-    font-size: var(--ui-font-callout); font-weight: 600; letter-spacing: -.01em;
+/* Чипы папок */
+.folder-tab, .note-folder-tab {
+    height: 36px !important; min-height: 36px !important;
+    padding: 0 var(--ui-4) !important;
+    border-radius: var(--ui-radius-chip) !important;
+    font-size: var(--ui-font-callout) !important; font-weight: 600; letter-spacing: -.01em;
     color: var(--ui-text-2);
-    background: var(--ui-surface-2);
-    border: 1px solid transparent;
-    box-shadow: none;
+    background: var(--ui-surface-2) !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
 }
 
-.folder-tab.active,
-.note-folder-tab.active {
-    color: #04211e;
-    background: var(--ui-accent);
-    border-color: transparent;
-    box-shadow: none;
+.folder-tab.active, .note-folder-tab.active {
+    color: #04211e !important;
+    background: var(--ui-accent) !important;
+    border-color: transparent !important;
 }
 
-.folder-tab.active-branch { box-shadow: none; }
-
-/* ---------- Плитки ---------- */
-.tile {
-    border-radius: var(--ui-radius-card);
+/* Плитки: квадратные, аккуратная типографика */
+.tile,
+.tiles-grid .tile,
+.content-area .tile {
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    border-radius: var(--ui-radius-card) !important;
     overflow: hidden;
     box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
 }
 
 .tile-title {
-    font-size: var(--ui-font-body); font-weight: 600; letter-spacing: -.01em; line-height: 1.25;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 15px !important;
+    line-height: 1.28 !important;
+    font-weight: 600 !important;
+    letter-spacing: -.01em !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
     text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
 }
 
 .tile-url, .tile-domain {
-    font-size: var(--ui-font-caption); color: rgba(255, 255, 255, .72);
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    color: rgba(255, 255, 255, .74) !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, .45);
 }
 
-/* ---------- Нижние шторки вместо диалогов ---------- */
+/* Диалоги: на телефоне — нижняя шторка, на широком экране — центрированный диалог */
 .dialog-backdrop {
-    align-items: flex-end !important;
-    justify-content: center;
+    position: fixed; inset: 0;
+    display: flex; align-items: flex-end !important; justify-content: center;
     padding: 0 !important;
     background: rgba(4, 8, 12, .55);
     backdrop-filter: blur(6px);
+    z-index: 1000;
 }
 
 .dialog-box {
@@ -124,43 +132,47 @@ body.android-wide { --ui-font-title: 32px; }
 
 .dialog-box h3 {
     margin: 0 0 var(--ui-3) !important;
-    font-size: var(--ui-font-headline) !important; font-weight: 650; letter-spacing: -.015em;
-    line-height: 1.25;
+    font-size: var(--ui-font-headline) !important;
+    font-weight: 650 !important;
+    letter-spacing: -.015em;
+    line-height: 1.25 !important;
 }
 
 .dialog-actions {
-    display: flex; flex-wrap: wrap; gap: var(--ui-2); margin-top: var(--ui-4);
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--ui-2) !important;
+    margin-top: var(--ui-4) !important;
+    justify-content: stretch;
 }
 
 .dialog-actions > button {
-    flex: 1 1 140px;
-    min-height: var(--ui-touch);
-    padding: 0 var(--ui-4);
-    border-radius: var(--ui-radius-field);
-    font-size: var(--ui-font-body); font-weight: 600;
+    flex: 1 1 140px !important;
+    min-height: var(--ui-touch) !important;
+    padding: 0 var(--ui-4) !important;
+    border-radius: var(--ui-radius-field) !important;
+    font-size: var(--ui-font-body) !important;
+    font-weight: 600 !important;
     border: 1px solid var(--ui-stroke);
-    background: var(--ui-surface-3); color: var(--ui-text-1);
+    background: var(--ui-surface-3);
+    color: var(--ui-text-1);
 }
 
-.dialog-actions > button[data-variant="primary"],
-.dialog-actions > button.primary {
-    background: var(--ui-accent); border-color: transparent; color: #04211e;
-}
-
-/* ---------- Поля и кнопки в настройках ---------- */
+/* Поля и кнопки настроек */
 input[type="text"], input[type="url"], input[type="password"], input[type="number"], select, textarea {
-    min-height: var(--ui-touch);
-    border-radius: var(--ui-radius-field);
-    font-size: var(--ui-font-body);
+    min-height: var(--ui-touch) !important;
+    border-radius: var(--ui-radius-field) !important;
+    font-size: var(--ui-font-body) !important;
 }
 
 .action-button, .sync-mode-btn, .footer-support-link, .support-button {
-    min-height: 44px;
-    border-radius: var(--ui-radius-field);
-    font-size: var(--ui-font-callout); font-weight: 600;
+    min-height: 44px !important;
+    border-radius: var(--ui-radius-field) !important;
+    font-size: var(--ui-font-callout) !important;
+    font-weight: 600;
 }
 
-/* ---------- Настройки: карточки секций ---------- */
+/* Настройки: карточки секций */
 .android-settings-section {
     margin: var(--ui-2) 0;
     border: 1px solid var(--ui-stroke);
@@ -177,7 +189,7 @@ input[type="text"], input[type="url"], input[type="password"], input[type="numbe
 
 .android-settings-content { padding: 0 var(--ui-4) var(--ui-4); }
 
-/* ---------- Широкий экран: шторка по центру, действия в строку ---------- */
+/* Широкий экран: шторка превращается в центрированный диалог */
 @media (min-width: 600px) {
     .dialog-backdrop { align-items: center !important; padding: var(--ui-4) !important; }
     .dialog-box {
@@ -186,6 +198,35 @@ input[type="text"], input[type="url"], input[type="password"], input[type="numbe
         border-bottom: 1px solid var(--ui-stroke) !important;
     }
     .dialog-box::before { display: none; }
-    .dialog-actions { flex-wrap: nowrap; }
-    .dialog-actions > button { flex: 1 1 0; }
+    .dialog-actions { flex-wrap: nowrap !important; }
+    .dialog-actions > button { flex: 1 1 0 !important; }
+    #androidTopRow.android-top-row { padding: var(--ui-2) var(--ui-5); }
 }
+
+/* Кнопка добавления папки: аккуратный круг вместо пунктирной рамки */
+.add-folder-button {
+    width: 36px !important; height: 36px !important; min-height: 36px !important;
+    flex: 0 0 36px !important;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 !important; margin: 0 !important;
+    border: 1px solid var(--ui-stroke) !important;
+    border-radius: var(--ui-radius-chip) !important;
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text-2) !important;
+    font-size: 18px !important; line-height: 1 !important;
+}
+
+/* Убираем двойной верхний отступ: место под фиксированную шапку даёт body */
+body.android-home .main-content,
+body.android-home .content-area,
+body.android-home .speed-dial-grid { padding-top: 0 !important; margin-top: 0 !important; }
+body.android-home .container { padding-top: 8px !important; }
+
+/* Меню-шторка: аккуратные размеры и типографика */
+.android-drawer { width: min(400px, 88vw) !important; padding: var(--ui-4) !important; }
+.android-drawer-heading { font-size: var(--ui-font-headline) !important; font-weight: 650 !important; letter-spacing: -.02em; }
+.android-drawer a, .android-drawer button:not(.android-drawer-close), .android-drawer summary {
+    min-height: var(--ui-touch); padding: var(--ui-2) 0 !important;
+    font-size: var(--ui-font-body) !important; font-weight: 500;
+}
+.android-drawer input { min-height: 44px !important; border-radius: var(--ui-radius-field) !important; font-size: var(--ui-font-body) !important; }

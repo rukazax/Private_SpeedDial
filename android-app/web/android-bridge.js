@@ -56,7 +56,7 @@
         storage:{local:area('local'),sync:area('sync'),session:area('session'),onChanged:changed},
         runtime:{
             getURL:path=>new URL(path,location.origin+'/').href,
-            getManifest:()=>({name:'Private SpeedDial',version:'6.10.3',manifest_version:3}),
+            getManifest:()=>({name:'Private Speed Dial',version:(typeof SpeedDialProject!=='undefined'?SpeedDialProject.version:'6.12.9'),manifest_version:3}),
             onMessage:messages,onInstalled:installed,onStartup:startup,
             sendMessage(message,cb){
                 const id=String(++sequence);

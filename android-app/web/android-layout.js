@@ -10,7 +10,7 @@ if (typeof SpeedDial !== 'undefined') {
     const shade=document.createElement('div');shade.id='androidDrawerShade';shade.className='android-drawer-shade';shade.hidden=true;
     const drawer=document.createElement('nav');drawer.id='androidDrawer';drawer.className='android-drawer';drawer.hidden=true;
     drawer.dataset.i18nAria='appMenu';
-    const heading=document.createElement('div');heading.className='android-drawer-heading';heading.textContent='Private SpeedDial';
+    const heading=document.createElement('div');heading.className='android-drawer-heading';heading.textContent='Private Speed Dial';
     const close=document.createElement('button');close.type='button';close.className='android-drawer-close';close.textContent='✕';close.dataset.i18nAria='closeMenu';heading.append(close);drawer.append(heading);
     const search=document.querySelector('.search-container');
     const searchLabel=document.createElement('label');searchLabel.htmlFor='searchInput';searchLabel.dataset.i18n='localSearchLabel';searchLabel.className='android-search-label';drawer.append(searchLabel,search);
@@ -49,25 +49,27 @@ if (typeof SpeedDial !== 'undefined') {
     document.getElementById('addNote').dataset.i18n='noteAddShort';
     document.getElementById('addNote').dataset.i18nAria='addNote';
     /* v6.12.9: сетка подстраивается под текущую ширину окна.
-       Раньше количество колонок считалось от ширины внешнего экрана, поэтому
-       на развёрнутом складном экране плитки оставались огромными (2 колонки). */
+       Колонки: только целое число, которое гарантированно влезает по ширине.
+       Раньше количество колонок считалось от ширины внешнего экрана. */
     const updateWidth=()=>{
-        const gap=12, pad=32, target=170, minColumns=2, maxColumns=8, maxTile=210;
-        const usable=Math.max(200, innerWidth-pad);
-        let columns=Math.max(minColumns, Math.min(maxColumns, Math.round((usable+gap)/(target+gap))));
-        let tile=Math.floor((usable-gap*(columns-1))/columns);
-        while(tile>maxTile && columns<maxColumns){
-            columns++;
-            tile=Math.floor((usable-gap*(columns-1))/columns);
-        }
+        const gap=12, pad=32, minTile=140, maxColumns=8;
+        const width=innerWidth||document.documentElement.clientWidth||360;
+        const usable=Math.max(200, width-pad);
+        let columns=Math.floor((usable+gap)/(minTile+gap));
+        columns=Math.max(2, Math.min(maxColumns, columns));
+        const tile=Math.max(1, Math.floor((usable-gap*(columns-1))/columns));
         const style=document.documentElement.style;
         style.setProperty('--android-tile-width',tile+'px');
         style.setProperty('--android-columns',String(columns));
-        document.body.classList.toggle('android-wide', innerWidth>=600);
+        document.body.classList.toggle('android-wide', width>=600);
         document.body.dataset.androidColumns=String(columns);
+        document.body.dataset.androidWidth=String(width);
     };
-    window.addEventListener('resize',updateWidth);updateWidth();
+    window.addEventListener('resize',updateWidth);
     window.addEventListener('orientationchange',()=>setTimeout(updateWidth,150));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize',updateWidth);
+    try { new ResizeObserver(updateWidth).observe(document.documentElement); } catch (e) {}
+    updateWidth();
     document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')shut();});
     const originalSwitchFolder=SpeedDial.prototype.switchFolder;
     SpeedDial.prototype.switchFolder=function(...args){const result=originalSwitchFolder.apply(this,args);shut();return result;};
