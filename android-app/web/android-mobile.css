@@ -113,3 +113,19 @@ button { min-height:44px; }
 .android-home .tile { padding:8px; }
 .android-home .tile-icon { width:36px; height:36px; margin-bottom:3px; }
 .android-home .tile-title,.android-home .tile-url { width:100%; min-width:0; flex-shrink:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; max-height:none; line-height:1.2; }
+
+/* v6.12.9: развёрнутый складной экран (ширина в CSS px >= 600) */
+body.android-wide { --android-page-pad: 20px; }
+body.android-wide .search-row,
+body.android-wide #searchInput { max-width: none; }
+body.android-wide .modal-content,
+body.android-wide .dialog { max-width: 640px; }
+body.android-wide .notes-sidebar,
+body.android-wide #notesPanel { width: 320px; }
+body.android-wide .tile { --android-tile-radius: 18px; }
+
+/* Складной экран: две панели рядом, когда места достаточно */
+@media (min-width: 900px) {
+    body.android-wide .container { max-width: 1200px; margin: 0 auto; }
+    body.android-wide .android-settings-content { column-count: 2; column-gap: 20px; }
+}

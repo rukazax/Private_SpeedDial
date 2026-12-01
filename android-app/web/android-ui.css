@@ -1,0 +1,191 @@
+/* Private Speed Dial — Android UI 6.12.9
+   Единый дизайн-слой: сетка 8pt, касания не меньше 48px, тональные поверхности,
+   типографическая шкала и нижние шторки вместо центрированных диалогов.
+   Опирается на Apple HIG (44×44pt, шаг 4/8/12/16/20/24) и Material 3
+   (тональные уровни, радиусы, тихая типографика). */
+
+:root {
+    --ui-1: 4px;  --ui-2: 8px;  --ui-3: 12px; --ui-4: 16px; --ui-5: 24px; --ui-6: 32px;
+    --ui-touch: 48px;
+    --ui-radius-chip: 999px;
+    --ui-radius-card: 16px;
+    --ui-radius-sheet: 20px;
+    --ui-radius-field: 12px;
+    --ui-text-1: #e8eef5;
+    --ui-text-2: #9aa7b4;
+    --ui-text-3: #6d7a88;
+    --ui-surface-1: #12171d;
+    --ui-surface-2: #192028;
+    --ui-surface-3: #202932;
+    --ui-stroke: rgba(255, 255, 255, .07);
+    --ui-stroke-strong: rgba(255, 255, 255, .14);
+    --ui-accent: #2ec4b6;
+    --ui-accent-soft: rgba(46, 196, 182, .14);
+    --ui-danger: #f2727f;
+    --ui-font-title: 28px;
+    --ui-font-headline: 20px;
+    --ui-font-body: 15px;
+    --ui-font-callout: 14px;
+    --ui-font-caption: 12px;
+}
+
+/* ---------- Каркас ---------- */
+body.android-wide { --ui-font-title: 32px; }
+
+.android-top {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; gap: var(--ui-2);
+    min-height: 56px; padding: var(--ui-2) var(--ui-3);
+    background: color-mix(in srgb, var(--ui-surface-1) 92%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--ui-stroke);
+}
+
+.android-menu-button {
+    width: var(--ui-touch); height: var(--ui-touch); flex: 0 0 var(--ui-touch);
+    border-radius: 14px; background: var(--ui-surface-2);
+    border: 1px solid var(--ui-stroke); color: var(--ui-text-1);
+}
+
+/* ---------- Полоса папок ---------- */
+.folders-bar-wrap { padding: 0; background: transparent; border: none; }
+.folders-bar {
+    gap: var(--ui-2);
+    padding: var(--ui-2) var(--ui-3);
+    scroll-padding-inline: var(--ui-3);
+}
+
+.folder-tab,
+.note-folder-tab {
+    height: 36px; min-height: 36px;
+    padding: 0 var(--ui-4);
+    border-radius: var(--ui-radius-chip);
+    font-size: var(--ui-font-callout); font-weight: 600; letter-spacing: -.01em;
+    color: var(--ui-text-2);
+    background: var(--ui-surface-2);
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.folder-tab.active,
+.note-folder-tab.active {
+    color: #04211e;
+    background: var(--ui-accent);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.folder-tab.active-branch { box-shadow: none; }
+
+/* ---------- Плитки ---------- */
+.tile {
+    border-radius: var(--ui-radius-card);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+
+.tile-title {
+    font-size: var(--ui-font-body); font-weight: 600; letter-spacing: -.01em; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+
+.tile-url, .tile-domain {
+    font-size: var(--ui-font-caption); color: rgba(255, 255, 255, .72);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+
+/* ---------- Нижние шторки вместо диалогов ---------- */
+.dialog-backdrop {
+    align-items: flex-end !important;
+    justify-content: center;
+    padding: 0 !important;
+    background: rgba(4, 8, 12, .55);
+    backdrop-filter: blur(6px);
+}
+
+.dialog-box {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 88vh;
+    margin: 0 !important;
+    padding: var(--ui-5) var(--ui-4) calc(var(--ui-4) + env(safe-area-inset-bottom)) !important;
+    border-radius: var(--ui-radius-sheet) var(--ui-radius-sheet) 0 0 !important;
+    border: 1px solid var(--ui-stroke) !important;
+    border-bottom: none !important;
+    background: var(--ui-surface-2) !important;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .45);
+}
+
+.dialog-box::before {
+    content: ""; display: block; width: 36px; height: 4px; margin: -12px auto 12px;
+    border-radius: 999px; background: var(--ui-stroke-strong);
+}
+
+.dialog-box h3 {
+    margin: 0 0 var(--ui-3) !important;
+    font-size: var(--ui-font-headline) !important; font-weight: 650; letter-spacing: -.015em;
+    line-height: 1.25;
+}
+
+.dialog-actions {
+    display: flex; flex-wrap: wrap; gap: var(--ui-2); margin-top: var(--ui-4);
+}
+
+.dialog-actions > button {
+    flex: 1 1 140px;
+    min-height: var(--ui-touch);
+    padding: 0 var(--ui-4);
+    border-radius: var(--ui-radius-field);
+    font-size: var(--ui-font-body); font-weight: 600;
+    border: 1px solid var(--ui-stroke);
+    background: var(--ui-surface-3); color: var(--ui-text-1);
+}
+
+.dialog-actions > button[data-variant="primary"],
+.dialog-actions > button.primary {
+    background: var(--ui-accent); border-color: transparent; color: #04211e;
+}
+
+/* ---------- Поля и кнопки в настройках ---------- */
+input[type="text"], input[type="url"], input[type="password"], input[type="number"], select, textarea {
+    min-height: var(--ui-touch);
+    border-radius: var(--ui-radius-field);
+    font-size: var(--ui-font-body);
+}
+
+.action-button, .sync-mode-btn, .footer-support-link, .support-button {
+    min-height: 44px;
+    border-radius: var(--ui-radius-field);
+    font-size: var(--ui-font-callout); font-weight: 600;
+}
+
+/* ---------- Настройки: карточки секций ---------- */
+.android-settings-section {
+    margin: var(--ui-2) 0;
+    border: 1px solid var(--ui-stroke);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-surface-2);
+    overflow: hidden;
+}
+
+.android-settings-section > summary {
+    min-height: 56px; padding: 0 var(--ui-4);
+    display: flex; align-items: center;
+    font-size: var(--ui-font-body); font-weight: 600; letter-spacing: -.01em;
+}
+
+.android-settings-content { padding: 0 var(--ui-4) var(--ui-4); }
+
+/* ---------- Широкий экран: шторка по центру, действия в строку ---------- */
+@media (min-width: 600px) {
+    .dialog-backdrop { align-items: center !important; padding: var(--ui-4) !important; }
+    .dialog-box {
+        width: min(560px, 100%) !important;
+        border-radius: var(--ui-radius-sheet) !important;
+        border-bottom: 1px solid var(--ui-stroke) !important;
+    }
+    .dialog-box::before { display: none; }
+    .dialog-actions { flex-wrap: nowrap; }
+    .dialog-actions > button { flex: 1 1 0; }
+}

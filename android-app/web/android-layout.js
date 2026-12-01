@@ -48,16 +48,26 @@ if (typeof SpeedDial !== 'undefined') {
     document.getElementById('sidebarResizer')?.remove();
     document.getElementById('addNote').dataset.i18n='noteAddShort';
     document.getElementById('addNote').dataset.i18nAria='addNote';
+    /* v6.12.9: сетка подстраивается под текущую ширину окна.
+       Раньше количество колонок считалось от ширины внешнего экрана, поэтому
+       на развёрнутом складном экране плитки оставались огромными (2 колонки). */
     const updateWidth=()=>{
-        let cover=innerWidth;
-        try{cover=AndroidHost.primaryScreenWidth();}catch(e){}
-        const reference=Math.min(cover,innerWidth),gap=12,tile=Math.max(1,(reference-32-gap)/2);
-        const columns=Math.max(2,Math.floor((innerWidth-32+gap+0.1)/(tile+gap)));
+        const gap=12, pad=32, target=170, minColumns=2, maxColumns=8, maxTile=210;
+        const usable=Math.max(200, innerWidth-pad);
+        let columns=Math.max(minColumns, Math.min(maxColumns, Math.round((usable+gap)/(target+gap))));
+        let tile=Math.floor((usable-gap*(columns-1))/columns);
+        while(tile>maxTile && columns<maxColumns){
+            columns++;
+            tile=Math.floor((usable-gap*(columns-1))/columns);
+        }
         const style=document.documentElement.style;
         style.setProperty('--android-tile-width',tile+'px');
         style.setProperty('--android-columns',String(columns));
+        document.body.classList.toggle('android-wide', innerWidth>=600);
+        document.body.dataset.androidColumns=String(columns);
     };
     window.addEventListener('resize',updateWidth);updateWidth();
+    window.addEventListener('orientationchange',()=>setTimeout(updateWidth,150));
     document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')shut();});
     const originalSwitchFolder=SpeedDial.prototype.switchFolder;
     SpeedDial.prototype.switchFolder=function(...args){const result=originalSwitchFolder.apply(this,args);shut();return result;};

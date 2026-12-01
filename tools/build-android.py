@@ -80,6 +80,9 @@ def manifest_version() -> tuple[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--debug", action="store_true", help="собрать с debug-подписью")
+    parser.add_argument("--webview-debug", action="store_true", help="включить отладку WebView (плагин chrome://inspect)")
+    parser.add_argument("--package-suffix", default="",
+                        help="суффикс applicationId для тестовой копии, например test -> su.econa.speeddial.test")
     parser.add_argument("--keystore", default=os.environ.get("SPEEDDIAL_KEYSTORE", ""))
     parser.add_argument("--alias", default=os.environ.get("SPEEDDIAL_KEYALIAS", "speeddial"))
     parser.add_argument("--storepass", default=os.environ.get("SPEEDDIAL_STOREPASS", ""))
@@ -111,12 +114,32 @@ def main() -> None:
 
     base_apk = BUILD / "base.apk"
     flat = sorted((BUILD / "compiled").glob("*.flat"))
+    manifest = MANIFEST
+    if args.package_suffix:
+        # тестовая копия рядом с основной: другой applicationId, свои данные
+        manifest = BUILD / "AndroidManifest.xml"
+        text = MANIFEST.read_text(encoding="utf-8")
+        text = text.replace('package="su.econa.speeddial"',
+                            f'package="su.econa.speeddial.{args.package_suffix}"')
+        text = text.replace('android:name=".MainActivity"',
+                            'android:name="su.econa.speeddial.MainActivity"')
+        text = text.replace('android:label="Private Speed Dial"',
+                            f'android:label="Private Speed Dial ({args.package_suffix})"')
+        manifest.write_text(text, encoding="utf-8")
     run([tool(build_tools, "aapt2"), "link", "-o", base_apk,
-         "-I", android_jar, "--manifest", MANIFEST,
+         "-I", android_jar, "--manifest", manifest,
          "-A", BUILD / "assets", "--java", BUILD / "gen",
          "--min-sdk-version", "26", "--target-sdk-version", "35", *flat])
 
-    sources = list((APP / "src").rglob("*.java")) + list((BUILD / "gen").rglob("*.java"))
+    src_root = APP / "src"
+    if args.webview_debug:
+        # отладочная копия исходников с включённой инспекцией WebView
+        src_root = BUILD / "src"
+        shutil.copytree(APP / "src", src_root)
+        for java in src_root.rglob("MainActivity.java"):
+            text = java.read_text(encoding="utf-8").replace("DEBUG_WEBVIEW = false", "DEBUG_WEBVIEW = true")
+            java.write_text(text, encoding="utf-8")
+    sources = list(src_root.rglob("*.java")) + list((BUILD / "gen").rglob("*.java"))
     jars = sorted(LIBS.glob("*.jar"))
     classpath = os.pathsep.join([str(android_jar)] + [str(j) for j in jars])
     run(["javac", "-nowarn", "-encoding", "UTF-8", "-source", "11", "-target", "11",
@@ -133,6 +156,7 @@ def main() -> None:
     run([tool(build_tools, "zipalign"), "-f", "-p", "4", base_apk, aligned])
 
     DIST.mkdir(exist_ok=True)
+    out_path = DIST / ('Private-SpeedDial-Android-test.apk' if args.package_suffix else 'Private-SpeedDial-Android.apk')
     if args.debug:
         keystore = Path(os.path.expanduser("~")) / ".android" / "debug.keystore"
         storepass = keypass = "android"
@@ -151,14 +175,14 @@ def main() -> None:
 
     run([tool(build_tools, "apksigner"), "sign",
          "--ks", keystore, "--ks-pass", f"pass:{storepass}", "--key-pass", f"pass:{keypass}",
-         "--ks-key-alias", alias, "--min-sdk-version", "26", "--out", OUT, aligned])
+         "--ks-key-alias", alias, "--min-sdk-version", "26", "--out", out_path, aligned])
 
     code, name = manifest_version()
-    print(f"APK: {OUT}")
+    print(f"APK: {out_path}")
     print(f"версия: {name} (versionCode {code})")
     print(f"подпись: {'debug' if args.debug else 'release'} ({alias})")
-    print(f"размер: {OUT.stat().st_size / 1024 / 1024:.1f} МБ")
-    verify = run([tool(build_tools, "apksigner"), "verify", "--print-certs", OUT])
+    print(f"размер: {out_path.stat().st_size / 1024 / 1024:.1f} МБ")
+    verify = run([tool(build_tools, "apksigner"), "verify", "--print-certs", out_path])
     for line in verify.stdout.splitlines()[:3]:
         print(" ", line.strip())
 

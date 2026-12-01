@@ -184,9 +184,7 @@ const DialogService = (() => {
 
             // v6.5.5: одна строка, равные кнопки
             const actions = document.createElement('div');
-            actions.style.cssText =
-                'display:flex;gap:6px;justify-content:stretch;margin-top:14px;' +
-                'flex-wrap:nowrap;align-items:stretch;';
+            actions.className = 'dialog-actions';
             box.appendChild(actions);
 
             const onKey = (e) => {
