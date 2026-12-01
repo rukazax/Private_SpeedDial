@@ -293,3 +293,27 @@ if (typeof SettingsPage !== 'undefined') {
     setTimeout(initNotes, 800);
     try { new MutationObserver(() => setTimeout(initNotes, 100)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
+/* Пункт меню «Инструменты» — панель массовых операций (PSPro) */
+(function androidToolsItem(){
+    const add = () => {
+        if (document.getElementById('androidTools')) return;
+        const actions = document.querySelector('.android-menu-item')?.parentElement;
+        if (!actions) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'androidTools';
+        b.className = 'android-menu-item';
+        b.textContent = 'Инструменты';
+        b.onclick = () => {
+            const close = document.querySelector('.android-drawer-close');
+            if (close) close.click();
+            try {
+                if (window.PSPro && typeof PSPro.openPanel === 'function') PSPro.openPanel();
+            } catch (e) { console.error('PSPro', e); }
+        };
+        actions.appendChild(b);
+    };
+    setTimeout(add, 700);
+    setTimeout(add, 1800);
+    try { new MutationObserver(() => setTimeout(add, 120)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();

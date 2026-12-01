@@ -987,3 +987,111 @@ body.android-settings .container::before {
 }
 
 /* откат: правка положения элементов карточек скрывала текст */
+
+/* Карточки заметок: заголовок сверху, текст под ним, без наложений */
+.note-item {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 8px 32px 8px 10px !important;
+    overflow: hidden !important;
+}
+
+.note-item .note-title {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: var(--fs-control) !important;
+    line-height: 1.25 !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-item .note-content {
+    display: -webkit-box !important;
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: var(--fs-caption) !important;
+    line-height: 1.35 !important;
+    color: var(--ui-text-2) !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.note-item .note-delete {
+    position: absolute !important;
+    top: 6px; right: 6px;
+    width: 24px !important; height: 24px !important;
+    min-width: 24px !important; min-height: 24px !important;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--ui-text-3) !important;
+    font-size: 14px !important;
+}
+
+/* Панель инструментов (перенос из расширения) */
+
+.pro-modal-body .pro-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+
+.pro-list { max-height: 260px; overflow: auto; margin: 8px 0; }
+
+.pro-list-item { display: flex; gap: 8px; align-items: baseline; padding: 4px 6px; border-radius: 8px; font-size: 13px; }
+
+.pro-list-item:nth-child(odd) { background: rgba(0, 0, 0, .04); }
+
+.pro-list-item .pro-dup-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pro-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, .08); }
+
+/* Панель инструментов — шторка снизу в общем стиле */
+#proPanelOverlay,
+.pro-panel-overlay,
+.pro-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    background: rgba(4, 8, 12, .55) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+#proPanel,
+.pro-panel,
+.pro-modal {
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    margin: 0 auto !important;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom)) !important;
+    border-radius: 18px 18px 0 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--ui-stroke) !important;
+    background: var(--ui-surface-2) !important;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .45);
+}
+
+.pro-panel h2, .pro-modal h2, #proPanel h2 { font-size: 20px !important; }
+.pro-panel h3, .pro-modal h3, #proPanel h3 { font-size: var(--fs-body) !important; font-weight: 650 !important; margin: 16px 0 6px !important; }
+.pro-panel p, .pro-modal p, #proPanel p { font-size: var(--fs-caption) !important; line-height: 1.45 !important; color: var(--ui-text-2) !important; }
+
+.pro-panel button, .pro-modal button, #proPanel button {
+    min-height: 40px !important;
+    border-radius: var(--ctl-radius) !important;
+    font-size: var(--fs-control) !important;
+}
+
+.pro-close, #proClose {
+    width: 40px !important; height: 40px !important;
+    min-width: 40px !important; min-height: 40px !important;
+    border-radius: var(--ctl-radius) !important;
+}
