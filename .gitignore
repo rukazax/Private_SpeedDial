@@ -26,3 +26,5 @@ verification/*.xml
 verification/*.html
 
 !verification/AndroidManifest.xml
+
+build/
