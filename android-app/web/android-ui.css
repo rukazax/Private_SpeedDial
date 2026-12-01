@@ -912,3 +912,29 @@ body.android-settings .container::before {
 
 .android-drawer { gap: 2px; }
 .android-drawer .android-drawer-heading { padding: 2px 8px 10px !important; }
+
+/* Плитка «+» как в браузерной версии: почти прозрачная, штриховая обводка */
+.tile.add-tile {
+    background: transparent !important;
+    border: 1.5px dashed rgba(255, 255, 255, .18) !important;
+    color: var(--ui-text-3) !important;
+    box-shadow: none !important;
+    opacity: .9;
+}
+
+.tile.add-tile .tile-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--ui-text-3) !important;
+    font-size: 26px !important;
+    font-weight: 400 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+
+.tile.add-tile:active {
+    background: rgba(255, 255, 255, .04) !important;
+    transform: scale(.985);
+}
