@@ -156,7 +156,7 @@ if (typeof SettingsPage !== 'undefined') {
         const subVisible = sub && sub.classList.contains('visible');
         if (sub) sub.style.top = topH + 'px';
         const total = topH + (subVisible ? (sub.offsetHeight || 52) : 0);
-        document.documentElement.style.setProperty('--android-top-offset', (total + 8) + 'px');
+        document.documentElement.style.setProperty('--android-top-offset', (total + 16) + 'px');
     };
 
     const layout = () => {

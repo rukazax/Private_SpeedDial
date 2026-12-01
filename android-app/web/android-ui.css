@@ -551,3 +551,116 @@ button:focus-visible,
 
 /* Скрываем подпапки в верхней строке, они живут во второй */
 #androidTopRow .folder-tab[data-is-child="1"] { display: none !important; }
+/* ================= v6.12.11: единая типографика и размеры контролов ================= */
+:root {
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fs-title: 22px;      /* заголовки страниц и шторок */
+    --fs-body: 15px;       /* текст, поля ввода */
+    --fs-control: 14px;    /* подписи кнопок и плиток — один размер */
+    --fs-caption: 12px;    /* домены, подсказки */
+    --ctl-h: 44px;         /* обычная кнопка */
+    --ctl-h-lg: 48px;      /* основное действие и иконные кнопки */
+    --ctl-radius: 12px;    /* единый радиус всех кнопок */
+}
+
+html, body, button, input, select, textarea, .tile, .tile-title, .folder-tab, .note-folder-tab {
+    font-family: var(--font-ui) !important;
+}
+
+/* Кнопки: один размер подписи, единая высота и радиус */
+button,
+.action-button,
+.support-button,
+.footer-support-link,
+.sync-mode-btn,
+.dialog-actions > button,
+.row-btn,
+.folder-tab,
+.note-folder-tab,
+.android-settings-back {
+    font-family: var(--font-ui) !important;
+    font-size: var(--fs-control) !important;
+    font-weight: 600 !important;
+    height: var(--ctl-h) !important;
+    min-height: var(--ctl-h) !important;
+    border-radius: var(--ctl-radius) !important;
+}
+
+/* Основные действия и иконные кнопки — выше на 4 px */
+.sync-now-btn,
+.apply-sync-btn,
+.dialog-actions > button,
+.android-menu-button,
+.add-folder-button,
+.android-drawer-close {
+    height: var(--ctl-h-lg) !important;
+    min-height: var(--ctl-h-lg) !important;
+}
+
+.android-menu-button,
+.add-folder-button,
+.android-drawer-close {
+    width: var(--ctl-h-lg) !important;
+    min-width: var(--ctl-h-lg) !important;
+    flex: 0 0 var(--ctl-h-lg) !important;
+}
+
+/* Чипы папок и подпапок: тот же шрифт и радиус */
+.folder-tab, .note-folder-tab {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    border-radius: var(--ctl-radius) !important;
+    font-size: var(--fs-control) !important;
+}
+
+/* Плитки: подпись того же типа и размера, что на кнопках */
+.tile-title {
+    font-family: var(--font-ui) !important;
+    font-size: var(--fs-control) !important;
+    line-height: 1.22 !important;
+    font-weight: 600 !important;
+    letter-spacing: -.005em !important;
+}
+
+.tile-url, .tile-domain {
+    font-family: var(--font-ui) !important;
+    font-size: var(--fs-caption) !important;
+    letter-spacing: 0 !important;
+}
+
+/* Плотный режим: подпись того же размера, одна строка */
+body[data-android-columns="7"] .tile-title,
+body[data-android-columns="8"] .tile-title {
+    font-size: var(--fs-control) !important;
+    line-height: 1.1 !important;
+}
+
+/* Поля, списки, заголовки */
+input[type="text"], input[type="url"], input[type="password"], input[type="number"], input[type="search"], select, textarea {
+    font-family: var(--font-ui) !important;
+    font-size: var(--fs-body) !important;
+    height: var(--ctl-h-lg) !important;
+    min-height: var(--ctl-h-lg) !important;
+    border-radius: var(--ctl-radius) !important;
+}
+
+.android-drawer a, .android-drawer .android-drawer-item, .android-drawer summary {
+    font-family: var(--font-ui) !important;
+    font-size: var(--fs-body) !important;
+    font-weight: 500 !important;
+}
+
+.android-settings-section > summary { font-size: var(--fs-body) !important; font-weight: 600 !important; }
+.dialog-box h3 { font-size: var(--fs-title) !important; }
+body.android-settings h1, h1 { font-size: var(--fs-title) !important; }
+h2 { font-size: 16px !important; }
+small, .hint, .android-drawer small { font-size: var(--fs-caption) !important; }
+
+/* Вторая строка подпапок — та же типографика, что у первой */
+.android-subfolders .folder-tab {
+    height: 36px !important;
+    min-height: 36px !important;
+    font-size: var(--fs-control) !important;
+    border-radius: var(--ctl-radius) !important;
+}
