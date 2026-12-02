@@ -259,7 +259,11 @@ if (typeof SettingsPage !== 'undefined') {
             b.className = 'android-notes-arrow ' + (dir < 0 ? 'up' : 'down');
             b.textContent = dir < 0 ? '▲' : '▼';
             b.addEventListener('click', () => {
-                el.scrollTop = Math.max(0, Math.min(el.scrollHeight, el.scrollTop + dir * Math.round(el.clientHeight * 0.8)));
+                /* 6.12.22: шаг — ровно один элемент (папка заметок или заметка) */
+        var stepItem = el.querySelector('.note-folder-tab') || el.querySelector('.note-item') || el.firstElementChild;
+        var stepGap = parseFloat(getComputedStyle(el).gap) || 8;
+        var stepPx = stepItem ? Math.round(stepItem.getBoundingClientRect().height + stepGap) : Math.round(el.clientHeight * 0.8);
+        el.scrollTop = Math.max(0, Math.min(el.scrollHeight, el.scrollTop + dir * Math.max(32, stepPx)));
                 update();
             });
             wrap.appendChild(b);
