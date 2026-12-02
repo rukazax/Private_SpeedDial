@@ -612,3 +612,17 @@ html {
     padding-left: 6px !important;
     padding-right: 6px !important;
 }
+/* Накладная прозрачная шапка: контент прокручивается под её элементами */
+.content-area {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.folders-bar-wrap {
+    margin-top: var(--sd-rows-offset, 37px) !important;
+    top: var(--sd-rows-offset, 37px) !important;
+}
+
+.folders-subbar-wrap {
+    top: calc(var(--sd-rows-offset, 37px) + 34px) !important;
+}

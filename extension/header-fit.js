@@ -1,6 +1,6 @@
-/* 6.12.21: строки папок начинаются под шапкой с шагом 2 px (как между строками).
-   Контейнер контента может быть смещён вниз разметкой, поэтому отступ
-   выставляется от фактического положения: сначала padding, при нехватке — margin. */
+/* 6.12.21: верхняя панель прозрачная и накладная.
+   Контент прокручивается под её элементами; строки папок прилипают
+   ровно под панелью. Высота панели публикуется в CSS-переменную. */
 (function () {
     'use strict';
 
@@ -13,14 +13,13 @@
         const area = document.querySelector('.content-area');
         if (!header || !area) return;
 
+        const headerBottom = Math.round(header.getBoundingClientRect().bottom);
+        document.documentElement.style.setProperty('--sd-header-bottom', headerBottom + 'px');
+        document.documentElement.style.setProperty('--sd-rows-offset', (headerBottom + GAP) + 'px');
+
+        /* контейнер начинается от верха страницы — плитки уходят под панель */
         area.style.paddingTop = '0px';
         area.style.marginTop = '0px';
-        const areaTop = area.getBoundingClientRect().top;
-        const target = header.getBoundingClientRect().bottom + GAP;
-        const delta = Math.round(target - areaTop);
-
-        if (delta >= 0) area.style.paddingTop = delta + 'px';
-        else area.style.marginTop = delta + 'px';
     };
 
     const schedule = () => {
@@ -28,9 +27,9 @@
         scheduled = setTimeout(fit, 80);
     };
 
-    setTimeout(fit, 400);
-    setTimeout(fit, 1200);
-    setTimeout(fit, 2500);
+    setTimeout(fit, 300);
+    setTimeout(fit, 1000);
+    setTimeout(fit, 2200);
     window.addEventListener('resize', schedule);
     try {
         new MutationObserver(schedule).observe(document.body, {
