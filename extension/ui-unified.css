@@ -470,3 +470,94 @@ html {
     padding-bottom: 8px !important;
     margin-top: 8px !important;
 }
+/* ===== 6.12.21: анимации переключения и нажатия (вариант «Мягкий фокус») ===== */
+@keyframes sd-tile-in {
+    from { opacity: 0; transform: translateY(4px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sd-sub-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sd-note-in {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* появление плиток при смене папки: мягкий подъём + стаггер */
+.speed-dial-grid > .tile {
+    animation: sd-tile-in .18s cubic-bezier(.2, .7, .3, 1) both !important;
+}
+
+.speed-dial-grid > .tile:nth-child(1)  { animation-delay: 0ms; }
+.speed-dial-grid > .tile:nth-child(2)  { animation-delay: 8ms; }
+.speed-dial-grid > .tile:nth-child(3)  { animation-delay: 16ms; }
+.speed-dial-grid > .tile:nth-child(4)  { animation-delay: 24ms; }
+.speed-dial-grid > .tile:nth-child(5)  { animation-delay: 32ms; }
+.speed-dial-grid > .tile:nth-child(6)  { animation-delay: 40ms; }
+.speed-dial-grid > .tile:nth-child(7)  { animation-delay: 48ms; }
+.speed-dial-grid > .tile:nth-child(8)  { animation-delay: 56ms; }
+.speed-dial-grid > .tile:nth-child(9)  { animation-delay: 64ms; }
+.speed-dial-grid > .tile:nth-child(10) { animation-delay: 72ms; }
+.speed-dial-grid > .tile:nth-child(n+11) { animation-delay: 80ms; }
+
+/* кнопки папок и подпапок: нажатие — вдавливание, выбор — плавное кольцо */
+.folder-tab, .note-folder-tab {
+    transition: transform .09s ease, box-shadow .16s ease, border-color .16s ease,
+                background-color .16s ease, color .16s ease, filter .16s ease !important;
+}
+
+.folder-tab:active, .note-folder-tab:active {
+    transform: scale(.96) !important;
+    filter: brightness(.94);
+}
+
+.folder-tab.active, .note-folder-tab.active {
+    animation: sd-ring .2s cubic-bezier(.2, .7, .3, 1) both !important;
+}
+
+@keyframes sd-ring {
+    from { box-shadow: 0 0 0 0 rgba(46, 196, 182, .55); }
+    to   { box-shadow: 0 0 0 1px rgba(46, 196, 182, 1); }
+}
+
+/* появление строки подпапок */
+.folders-subbar-wrap {
+    animation: sd-sub-in .16s ease-out both !important;
+}
+
+/* заметки: появление элементов, подъём при наведении, вдавливание при нажатии */
+.note-item {
+    animation: sd-note-in .18s ease-out both !important;
+    transition: transform .12s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+
+.note-item:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .5) !important;
+}
+
+.note-item:active {
+    transform: scale(.985) !important;
+    box-shadow: none !important;
+}
+
+/* плашка «Заметки»: мягкое раскрытие боковой панели */
+.notes-sidebar {
+    transition: transform .2s cubic-bezier(.2, .7, .3, 1), opacity .2s ease !important;
+}
+
+/* уважаем системную настройку «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+    .speed-dial-grid > .tile,
+    .folder-tab,
+    .note-folder-tab,
+    .note-item,
+    .folders-subbar-wrap,
+    .notes-sidebar {
+        animation: none !important;
+        transition: none !important;
+    }
+}
