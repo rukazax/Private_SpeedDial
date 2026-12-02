@@ -398,14 +398,31 @@ body {
 }
 /* Точная подгонка зазора: строки папок поднимаются на 8 px —
    заголовок → папки = 4 px, папки → подпапки = 0 px */
-/* Поднимаем только строку папок: подпапки идут сразу под ней и не перекрывают её */
+/* Порядок и отступы как на эскизе:
+   верхнее меню → 8 px → панель папок (кнопки целиком) →
+   панель подпапок, прикрытая сверху строкой папок */
 .folders-bar-wrap {
-    transform: translateY(-8px) !important;
+    transform: translateY(-4px) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }
 
 .folders-subbar-wrap {
     transform: none !important;
+    margin-top: -38px !important;
+    margin-bottom: 6px !important;
+    position: relative !important;
+    z-index: 15 !important;
 }
+
+/* прикрываем верх подпапок, но текст остаётся видимым */
+.folders-subbar {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    border-radius: 0 0 10px 10px !important;
+}
+
+.folders-bar-wrap { z-index: 22 !important; }
 /* Название переносится, но не выходит за плитку: до двух строк */
 .tile-title {
     display: -webkit-box !important;
