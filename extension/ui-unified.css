@@ -629,3 +629,17 @@ html {
     min-height: 0 !important;
     max-height: none !important;
 }
+/* Колонка папок заметок — без видимой полосы прокрутки */
+#notesFoldersBar,
+.notes-folders-bar {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+#notesFoldersBar::-webkit-scrollbar,
+.notes-folders-bar::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+    background: transparent !important;
+}
