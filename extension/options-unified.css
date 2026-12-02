@@ -261,8 +261,8 @@ button[type="submit"],
 .support-header > button {
     flex: 0 0 auto !important;
 }
-/* Заголовок настроек смещён вправо на 30 px */
+/* Заголовок настроек смещён вправо на 25 px */
 h1 {
     position: relative !important;
-    left: 30px !important;
+    left: 25px !important;
 }
