@@ -336,3 +336,70 @@ html {
     box-sizing: border-box !important;
     flex: 0 0 auto !important;
 }
+/* ===== 6.12.21: единый шаг отступов для всего интерфейса =====
+   Шаг 4 px: вокруг верхнего меню, вокруг меню папок и по краям страницы.
+   Промежуток «папки → подпапки» убран, а тот же шаг применён к зазору
+   между верхним меню и строкой папок. */
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.container {
+    padding: 4px !important;
+}
+
+.header {
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+}
+
+/* Строка папок: те же внешние отступы, внутренние — вокруг стрелок */
+.folders-bar-wrap {
+    margin-top: -16px !important;
+    margin-bottom: 4px !important;
+    padding: 0 4px !important;
+}
+
+.folders-bar {
+    padding: 0 2px !important;
+    gap: 6px !important;
+}
+
+.folder-scroll-btn {
+    margin: 0 4px !important;
+}
+
+/* Подпапки вплотную к папкам, без промежутка */
+.folders-subbar-wrap {
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+    padding: 0 4px !important;
+}
+
+.folders-subbar {
+    margin: 0 !important;
+    padding: 0 2px 2px !important;
+    border-radius: 0 0 10px 10px !important;
+}
+
+/* Нижняя область — тот же шаг, что и сверху */
+.content-area {
+    padding-bottom: 4px !important;
+}
+/* Точная подгонка зазора: строки папок поднимаются на 8 px —
+   заголовок → папки = 4 px, папки → подпапки = 0 px */
+.folders-bar-wrap,
+.folders-subbar-wrap {
+    transform: translateY(-8px) !important;
+}
+/* Название переносится, но не выходит за плитку: до двух строк */
+.tile-title {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    max-height: 2.5em !important;
+}
