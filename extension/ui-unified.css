@@ -1,0 +1,214 @@
+/* Private Speed Dial — единая дизайн-система расширения (6.12.21)
+   Перенесено из APK: шкала типографики, геометрия кнопок, чипы, диалоги,
+   поиск и кнопки поисковых систем, плашка заметок.
+   ВАЖНО: геометрия шапки и строк папок не переопределяется — она остаётся
+   штатной, иначе строки папок и подпапок накладываются друг на друга. */
+
+:root {
+    --ui-control-h: 44px;
+    --ui-control-h-lg: 48px;
+    --ui-radius-control: 12px;
+    --ui-radius-card: 16px;
+    --ui-radius-dialog: 18px;
+    --ui-text-1: #e8eef5;
+    --ui-text-2: #9aa7b4;
+    --ui-text-3: #6d7a88;
+    --ui-surface-1: #12171d;
+    --ui-surface-2: #192028;
+    --ui-surface-3: #202932;
+    --ui-stroke: rgba(255, 255, 255, .07);
+    --ui-stroke-strong: rgba(255, 255, 255, .14);
+    --ui-accent: #2ec4b6;
+    --ui-accent-soft: rgba(46, 196, 182, .14);
+    --ui-fs-title: 22px;
+    --ui-fs-body: 15px;
+    --ui-fs-control: 14px;
+    --ui-fs-caption: 12px;
+    --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, button, input, select, textarea, .tile, .tile-title, .folder-tab, .note-folder-tab {
+    font-family: var(--ui-font) !important;
+}
+
+/* Кнопки: единая геометрия */
+button,
+.action-button,
+.row-btn,
+.sync-mode-btn,
+.dialog-actions > button {
+    font-size: var(--ui-fs-control) !important;
+    font-weight: 600 !important;
+    border-radius: var(--ui-radius-control) !important;
+}
+
+.icon-button {
+    width: var(--ui-control-h-lg) !important;
+    min-width: var(--ui-control-h-lg) !important;
+    height: var(--ui-control-h-lg) !important;
+    min-height: var(--ui-control-h-lg) !important;
+    border-radius: var(--ui-radius-control) !important;
+}
+
+/* Чипы папок: тональный стиль */
+.folder-tab, .note-folder-tab {
+    padding: 0 12px !important;
+    border-radius: var(--ui-radius-control) !important;
+    background: transparent !important;
+    border: 1px solid var(--ui-stroke) !important;
+    color: var(--ui-text-2) !important;
+    box-shadow: none !important;
+}
+
+.folder-tab:hover, .note-folder-tab:hover {
+    background: var(--ui-surface-2) !important;
+    color: var(--ui-text-1) !important;
+}
+
+.folder-tab.active, .note-folder-tab.active {
+    background: var(--ui-accent-soft) !important;
+    border-color: color-mix(in srgb, var(--ui-accent) 55%, transparent) !important;
+    color: var(--ui-accent) !important;
+    box-shadow: none !important;
+}
+
+/* Плитки: только название, перенос строк; размеры плиток не меняются */
+.tile-url { display: none !important; }
+
+.tile-title {
+    font-weight: 600 !important;
+    line-height: 1.22 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    max-height: 100% !important;
+}
+
+/* Добавление закладки: прозрачная плитка со штриховой обводкой */
+.add-tile {
+    background: transparent !important;
+    border: 1.5px dashed rgba(255, 255, 255, .18) !important;
+    color: var(--ui-text-3) !important;
+    box-shadow: none !important;
+    opacity: .9;
+}
+
+.add-tile .tile-icon {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ui-text-3) !important;
+}
+
+/* Диалоги */
+.modal-content,
+.dialog-box {
+    border-radius: var(--ui-radius-dialog) !important;
+    background: var(--ui-surface-2) !important;
+    border: 1px solid var(--ui-stroke) !important;
+}
+
+.modal-content h3,
+.dialog-box h3 {
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+    font-size: var(--ui-fs-body) !important;
+    border-radius: var(--ui-radius-control) !important;
+}
+
+h1 { font-size: var(--ui-fs-title) !important; }
+h2 { font-size: 16px !important; }
+small, .hint { font-size: var(--ui-fs-caption) !important; }
+
+/* Поиск: компактный, в общей стилистике */
+.header input[type="text"],
+.header input[type="search"],
+.search-container input {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
+}
+
+.search-container button,
+.search-container .icon-button,
+.search-button {
+    height: 26px !important;
+    min-height: 26px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+}
+
+/* Кнопки поисковых систем «G» и «Я» — круглые, по высоте поля */
+.search-engine-btn {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--ui-stroke) !important;
+    background: var(--ui-surface-3) !important;
+    color: var(--ui-text-2) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    box-shadow: none !important;
+}
+
+.search-engine-btn:hover {
+    background: rgba(255, 255, 255, .1) !important;
+    color: var(--ui-text-1) !important;
+    border-color: var(--ui-stroke-strong) !important;
+}
+
+.search-engine-btn.active {
+    background: var(--ui-accent-soft) !important;
+    border-color: color-mix(in srgb, var(--ui-accent) 60%, transparent) !important;
+    color: var(--ui-accent) !important;
+}
+
+/* Курсы валют — всегда в одну строку */
+.currency-widget {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 0 2px !important;
+    white-space: nowrap !important;
+}
+
+.currency-widget .currency-pair { white-space: nowrap !important; }
+
+/* Плашка «Заметки» вмещает надпись полностью */
+.expand-sidebar-button {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: none !important;
+    padding: 12px 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    font-size: 13px !important;
+    letter-spacing: .5px !important;
+}

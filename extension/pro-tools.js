@@ -15,7 +15,7 @@
    ============================================================ */
 
 (function () {
-    const PRO = { version: '6.12.20' };
+    const PRO = { version: '6.12.21' };
     window.PSPro = PRO;
 
     const app = () => window._speedDial;
@@ -841,17 +841,9 @@
     /* ---------------- кнопка ---------------- */
 
     PRO.init = function () {
-        if (document.getElementById('proToolsFab')) return;
-        const fab = document.createElement('button');
-        fab.type = 'button';
-        fab.id = 'proToolsFab';
-        fab.title = 'Инструменты SpeedDial: снимки сайтов, уборка, бэкап';
-        fab.textContent = '🧰';
-        fab.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9000;width:42px;height:42px;'
-            + 'border-radius:50%;border:0;cursor:pointer;font-size:19px;line-height:1;'
-            + 'background:var(--accent,#26856f);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);';
-        fab.onclick = () => PRO.openPanel();
-        document.body.appendChild(fab);
+    /* v6.12.21: плавающая кнопка убрана — инструменты открываются из настроек
+       ссылкой newtab.html#tools, где панель раскрывается автоматически. */
+    if (location.hash === '#tools') setTimeout(() => PRO.openPanel(), 350);
 
         PRO.mountShotHandlers();
 

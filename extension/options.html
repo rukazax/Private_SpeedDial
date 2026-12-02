@@ -7,6 +7,7 @@
     <script src="theme-init.js"></script>
     <link rel="stylesheet" href="options.css">
 <link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="ui-unified.css">
 </head>
 <body>
     <div class="container">
@@ -18,6 +19,15 @@
         <h1><span data-i18n="settingsTitle">Настройки Private Speed Dial</span> <span id="appVersion" class="app-version"></span></h1>
 
         <form id="settingsForm">
+
+                <!-- Инструменты -->
+                <div class="form-section" id="openToolsSection">
+                    <h2 data-i18n="secTools">Инструменты</h2>
+                    <div class="form-group">
+                        <button type="button" id="openToolsBtn" class="action-button">🧰 Открыть инструменты SpeedDial</button>
+                        <small data-i18n="toolsHint">Снимки сайтов, массовые операции, уборка дублей и резервная копия. Открываются на странице спиддайла.</small>
+                    </div>
+                </div>
 
             <!-- 1. Настройки синхронизации -->
             <div class="form-section">

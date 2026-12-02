@@ -1427,6 +1427,18 @@ class SettingsPage {
         }
 
         /* v6.12.7: ссылка на мобильное приложение всегда ведёт на APK последнего релиза */
+        /* 6.12.21: инструменты открываются из настроек (плавающая кнопка убрана) */
+        const openToolsBtn = document.getElementById('openToolsBtn');
+        if (openToolsBtn) {
+            openToolsBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                try {
+                    chrome.tabs.create({ url: chrome.runtime.getURL('newtab.html#tools') });
+                } catch (err) {
+                    logError('options.openTools', err.message);
+                }
+            });
+        }
         const downloadMobileApp = document.getElementById('downloadMobileApp');
         if (downloadMobileApp) {
             const P = globalThis.SpeedDialProject;
