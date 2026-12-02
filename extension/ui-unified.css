@@ -431,3 +431,31 @@ body {
     overflow: hidden !important;
     max-height: 2.5em !important;
 }
+/* Кнопки папок не подрезаются: у строки есть вертикальные поля и она не обрезает контент */
+.folders-bar-wrap {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    align-items: center !important;
+}
+
+.folders-bar {
+    padding: 4px 2px !important;
+    height: auto !important;
+    min-height: 36px !important;
+    overflow-y: visible !important;
+    align-items: center !important;
+}
+
+.folders-subbar {
+    padding: 5px 2px 3px !important;
+    min-height: 0 !important;
+}
+/* Строка папок начинается строго под верхним меню: без transform, отступ задаёт контейнер */
+.folders-bar-wrap {
+    transform: none !important;
+}
+
+.content-area {
+    padding-top: 30px !important;
+}
