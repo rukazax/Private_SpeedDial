@@ -328,3 +328,52 @@ h1 { text-align: center !important; margin: 6px 0 12px !important; }
     width: auto !important;
     flex-wrap: nowrap !important;
 }
+/* Строка заголовка — в тех же боковых границах, что и карточки настроек */
+.settings-header {
+    padding: 0 22px !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+}
+
+.settings-header .support-header {
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+}
+/* Строка заголовка строго внутри боковых границ карточек: отступ по 20 px */
+.settings-header {
+    margin: 0 20px 18px !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+}
+/* Внутри границ: заголовок слева, кнопки справа, при нехватке места — перенос кнопок */
+.settings-header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 20px 18px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.settings-header h1 {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.settings-header .support-header {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    width: auto !important;
+}
