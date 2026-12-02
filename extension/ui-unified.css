@@ -612,3 +612,20 @@ html {
     padding-left: 6px !important;
     padding-right: 6px !important;
 }
+/* Кнопки папок заметок растягиваются по длине названия (вертикальные табы) */
+.note-folder-tab {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px 4px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+}
+
+.notes-folders-bar .note-folder-tab {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
