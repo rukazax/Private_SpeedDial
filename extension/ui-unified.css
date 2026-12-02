@@ -367,3 +367,36 @@ html {
     padding: 0 !important;
     border-radius: 50% !important;
 }
+/* Минимальная высота верхней панели: все элементы по 26 px, поля 2 px */
+.header {
+    padding: 2px 6px !important;
+    gap: 6px !important;
+    align-items: center !important;
+}
+
+.header .icon-button,
+.header .widget,
+.header .tile-size-control,
+.header button.icon-button {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+}
+
+.header .icon-button svg,
+.header .header-icon-svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+.header .widget {
+    width: auto !important;
+    min-width: 0 !important;
+    height: 26px !important;
+    padding: 0 4px !important;
+}
+
+.header .currency-widget { height: 26px !important; }
