@@ -251,3 +251,13 @@ button[type="submit"],
 .form-section .project-links > button {
     flex: 0 0 auto !important;
 }
+/* Три кнопки в заголовке настроек — по правому краю */
+.support-header {
+    justify-content: flex-end !important;
+    text-align: right;
+}
+
+.support-header > a,
+.support-header > button {
+    flex: 0 0 auto !important;
+}
