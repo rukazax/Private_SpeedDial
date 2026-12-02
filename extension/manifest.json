@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Private Speed Dial",
+  "short_name": "P.S.D.",
   "version": "6.12.21",
   "description": "Приватный быстрый набор закладок с мульти-девайс синхронизацией, шифрованием и вложенными папками",
   "icons": {
