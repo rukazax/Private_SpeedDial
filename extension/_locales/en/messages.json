@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Private Speed Dial",
+    "description": "Extension name on Chrome Web Store"
+  },
+  "extensionDescription": {
+    "message": "Private speed dial: bookmarks, folders and notes with sync through your own cloud. No accounts, no telemetry.",
+    "description": "Extension description (max 132 chars)"
+  }
+}

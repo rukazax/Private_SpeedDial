@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Private Speed Dial",
+    "description": "Название расширения в Chrome Web Store"
+  },
+  "extensionDescription": {
+    "message": "Приватный быстрый набор: закладки, папки и заметки с синхронизацией через ваше облако. Без аккаунтов и телеметрии.",
+    "description": "Описание расширения (не более 132 символов)"
+  }
+}

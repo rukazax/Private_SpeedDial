@@ -4655,6 +4655,62 @@ Object.assign(translations.ar, {
     refreshShotsNoData: 'لا توجد إشارات مرجعية بروابط'
 });
 
+/* v6.12.21: переводы раздела «Инструменты» для всех языков */
+Object.assign(translations.de, {
+    secTools: 'Werkzeuge',
+    toolsHint: 'Website-Vorschauen, Massenaktionen, Duplikate bereinigen und Backup. Öffnet sich auf der Speed-Dial-Seite.'
+});
+
+Object.assign(translations.es, {
+    secTools: 'Herramientas',
+    toolsHint: 'Vistas previas de sitios, acciones masivas, limpieza de duplicados y copia de seguridad. Se abre en la página del speed dial.'
+});
+
+Object.assign(translations.fr, {
+    secTools: 'Outils',
+    toolsHint: 'Aperçus de sites, actions groupées, nettoyage des doublons et sauvegarde. S’ouvre sur la page du speed dial.'
+});
+
+Object.assign(translations.it, {
+    secTools: 'Strumenti',
+    toolsHint: 'Anteprime dei siti, azioni di massa, pulizia dei duplicati e backup. Si apre nella pagina dello speed dial.'
+});
+
+Object.assign(translations.pt, {
+    secTools: 'Ferramentas',
+    toolsHint: 'Prévias de sites, ações em massa, limpeza de duplicados e backup. Abre na página do speed dial.'
+});
+
+Object.assign(translations.zh, {
+    secTools: '工具',
+    toolsHint: '网站预览、批量操作、清理重复项和备份。在快速拨号页面中打开。'
+});
+
+Object.assign(translations.ja, {
+    secTools: 'ツール',
+    toolsHint: 'サイトのプレビュー、一括操作、重複の整理、バックアップ。スピードダイヤル画面で開きます。'
+});
+
+Object.assign(translations.ko, {
+    secTools: '도구',
+    toolsHint: '사이트 미리보기, 일괄 작업, 중복 정리, 백업. 스피드 다이얼 페이지에서 열립니다.'
+});
+
+Object.assign(translations.tr, {
+    secTools: 'Araçlar',
+    toolsHint: 'Site önizlemeleri, toplu işlemler, yinelenenleri temizleme ve yedekleme. Hız tuşu sayfasında açılır.'
+});
+
+Object.assign(translations.hi, {
+    secTools: 'उपकरण',
+    toolsHint: 'साइट पूर्वावलोकन, बल्क क्रियाएँ, डुप्लिकेट सफ़ाई और बैकअप। स्पीड डायल पेज पर खुलता है।'
+});
+
+Object.assign(translations.ar, {
+    secTools: 'أدوات',
+    toolsHint: 'معاينات المواقع، الإجراءات الجماعية، تنظيف التكرارات والنسخ الاحتياطي. تُفتح في صفحة الاتصال السريع.'
+});
+
 if (typeof window !== 'undefined') {
     window.translations = translations;
 }

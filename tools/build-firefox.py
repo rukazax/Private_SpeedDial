@@ -56,6 +56,22 @@ def build_background(work: Path) -> str:
     return text[: match.start()] + bundle + "\n" + text[match.end():]
 
 
+
+def resolve_messages(manifest: dict) -> dict:
+    """Разворачивает __MSG_* из _locales/en: Firefox-манифест должен содержать текст."""
+    locales = BUILD / "_locales" / "en" / "messages.json"
+    if not locales.is_file():
+        return manifest
+    raw = json.loads(locales.read_text(encoding="utf-8"))
+    messages = {key: value.get("message", "") for key, value in raw.items()}
+    resolved = dict(manifest)
+    for key, value in list(resolved.items()):
+        match = re.fullmatch(r"__MSG_(\w+)__", str(value or ""))
+        if match:
+            resolved[key] = messages.get(match.group(1), str(value))
+    return resolved
+
+
 def firefox_manifest(chrome_manifest: dict) -> dict:
     permissions = list(chrome_manifest.get("permissions", []))
     host_permissions = list(chrome_manifest.get("host_permissions", []))
@@ -88,6 +104,7 @@ def firefox_manifest(chrome_manifest: dict) -> dict:
             "gecko_android": {"strict_min_version": "120.0"},
         },
         "homepage_url": chrome_manifest.get("homepage_url", ""),
+        "default_locale": chrome_manifest.get("default_locale", "en"),
     }
     return {key: value for key, value in manifest.items() if value not in ("", None, [], {})}
 
@@ -102,7 +119,7 @@ def main() -> None:
         if target.is_file():
             target.unlink()
 
-    chrome_manifest = json.loads(read(SRC / "manifest.json"))
+    chrome_manifest = resolve_messages(json.loads(read(SRC / "manifest.json")))
     (BUILD / "background.js").write_text(build_background(BUILD), encoding="utf-8")
 
     manifest = firefox_manifest(chrome_manifest)
