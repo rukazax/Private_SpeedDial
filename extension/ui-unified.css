@@ -261,3 +261,53 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
 .note-folder-tab:hover {
     transform: none !important;
 }
+/* Верхнее меню: минимальные внешние отступы */
+.header {
+    padding: 1px 4px !important;
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+}
+.header::before { border-radius: 12px !important; }
+/* Минимальные внешние отступы контейнера (верхний отступ был 16 px) */
+.container {
+    padding: 4px 6px 8px !important;
+}
+/* 6.12.21: полоса прокрутки — тонкая и приглушённая, без акцентного цвета */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .14) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .13);
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, .22);
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Полоса внутри прокручиваемых панелей — та же логика */
+.content-area::-webkit-scrollbar,
+.notes-list::-webkit-scrollbar,
+.folders-bar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
