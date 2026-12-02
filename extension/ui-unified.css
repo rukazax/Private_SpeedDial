@@ -134,12 +134,18 @@ h1 { font-size: var(--ui-fs-title) !important; }
 h2 { font-size: 16px !important; }
 small, .hint { font-size: var(--ui-fs-caption) !important; }
 
-/* Поиск: компактный, в общей стилистике */
+/* Поиск: компактный, минимальная высота верхней панели */
+.header {
+    padding: 2px 8px !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+}
+
 .header input[type="text"],
 .header input[type="search"],
 .search-container input {
-    height: 28px !important;
-    min-height: 28px !important;
+    height: 26px !important;
+    min-height: 26px !important;
     padding: 0 10px !important;
     font-size: 13px !important;
     border-radius: 10px !important;
@@ -158,6 +164,8 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
 }
 
 /* Кнопки поисковых систем «G» и «Я» — круглые, по высоте поля */
+/* Круглая форма и размер — только геометрия. Цвета НЕ переопределяются:
+   они настраиваются пользователем (движок поиска, тема, акцент). */
 .search-engine-btn {
     width: 28px !important;
     min-width: 28px !important;
@@ -166,29 +174,12 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
     padding: 0 !important;
     margin: 0 !important;
     border-radius: 50% !important;
-    border: 1px solid var(--ui-stroke) !important;
-    background: var(--ui-surface-3) !important;
-    color: var(--ui-text-2) !important;
     font-size: 12px !important;
-    font-weight: 700 !important;
     line-height: 1 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     flex: 0 0 auto !important;
-    box-shadow: none !important;
-}
-
-.search-engine-btn:hover {
-    background: rgba(255, 255, 255, .1) !important;
-    color: var(--ui-text-1) !important;
-    border-color: var(--ui-stroke-strong) !important;
-}
-
-.search-engine-btn.active {
-    background: var(--ui-accent-soft) !important;
-    border-color: color-mix(in srgb, var(--ui-accent) 60%, transparent) !important;
-    color: var(--ui-accent) !important;
 }
 
 /* Курсы валют — всегда в одну строку */
@@ -211,4 +202,62 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
     overflow: visible !important;
     font-size: 13px !important;
     letter-spacing: .5px !important;
+}
+
+/* Верхняя панель: иконки и виджеты — по высоте поля (минимальная панель) */
+.header .icon-button,
+.header .widget,
+.header .tile-size-control,
+.header button {
+    height: 28px !important;
+    min-height: 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+}
+
+.header .icon-button svg,
+.header .header-icon-svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.header .widget { width: auto !important; min-width: 0 !important; padding: 0 4px !important; }
+/* Отступ под шапкой не переопределяется: у контейнера уже есть нужный зазор (12 px). */
+/* 6.12.21: логичная анимация нажатия — лёгкое вдавливание и тональный отклик,
+   без вращений, подскоков и масштабирования активного состояния */
+.folder-tab,
+.note-folder-tab,
+.note-item,
+.expand-sidebar-button {
+    transition: background-color .12s ease, border-color .12s ease,
+                color .12s ease, transform .09s ease !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+.folder-tab:active,
+.note-folder-tab:active,
+.note-item:active,
+.expand-sidebar-button:active {
+    transform: scale(.97) !important;
+    background-color: rgba(255, 255, 255, .09) !important;
+}
+
+.folder-tab.active:active,
+.note-folder-tab.active:active {
+    transform: scale(.97) !important;
+    background-color: var(--ui-accent-soft) !important;
+}
+
+/* плашка «Заметки» больше не вращается при раскрытии */
+.expand-sidebar-button.spinning,
+.expand-sidebar-button.spinning::before {
+    animation: none !important;
+}
+
+.folder-tab:hover,
+.note-folder-tab:hover {
+    transform: none !important;
 }
