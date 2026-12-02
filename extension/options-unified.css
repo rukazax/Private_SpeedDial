@@ -377,3 +377,62 @@ h1 { text-align: center !important; margin: 6px 0 12px !important; }
     margin: 0 !important;
     width: auto !important;
 }
+/* Гарантированно одна строка: кнопки не переносятся, заголовок сжимается */
+.settings-header {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+}
+
+.settings-header .support-header {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+}
+
+.settings-header .support-header > a,
+.settings-header .support-header > button {
+    flex: 0 0 auto !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+
+.settings-header h1 {
+    font-size: 22px !important;
+    white-space: nowrap !important;
+}
+/* Одна строка без обрезки: элементы не сжимаются, строка использует всю ширину */
+.settings-header {
+    margin: 0 8px 18px !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    justify-content: space-between !important;
+}
+
+.settings-header h1 {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}
+
+.settings-header .support-header {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+}
+/* Компактнее, чтобы строка гарантированно влезала в окно */
+.settings-header h1 { font-size: 20px !important; }
+.settings-header h1 .app-version { font-size: 12px !important; margin-left: 4px !important; }
+.settings-header .support-header { gap: 6px !important; }
+.settings-header .support-header > a,
+.settings-header .support-header > button {
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+}
