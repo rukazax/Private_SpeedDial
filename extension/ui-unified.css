@@ -409,8 +409,8 @@ body {
 
 .folders-subbar-wrap {
     transform: none !important;
-    margin-top: -38px !important;
-    margin-bottom: 6px !important;
+    margin-top: 6px !important;
+    margin-bottom: 0 !important;
     position: relative !important;
     z-index: 15 !important;
 }
