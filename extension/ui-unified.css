@@ -356,14 +356,14 @@ html {
     overflow: visible !important;
 }
 
-/* Кнопки поисковых систем — того же размера, что иконки шапки (48×48) */
+/* Кнопки поисковых систем — прежний размер 28×28 */
 .header .search-engine-btn,
 .search-engine-btn {
-    width: 48px !important;
-    min-width: 48px !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    font-size: 16px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    font-size: 12px !important;
     padding: 0 !important;
     border-radius: 50% !important;
 }
