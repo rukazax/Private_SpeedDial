@@ -311,3 +311,28 @@ html {
     width: 6px;
     height: 6px;
 }
+/* 6.12.21: стрелки прокрутки папок и кнопка «+» — одной высоты с кнопками папок */
+.folder-tab,
+.note-folder-tab {
+    height: 28px !important;
+    min-height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+.folder-scroll-btn,
+.add-folder-button {
+    height: 28px !important;
+    min-height: 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+}
