@@ -853,7 +853,14 @@ class SpeedDial {
         const prev = document.getElementById('foldersScrollPrev');
         const next = document.getElementById('foldersScrollNext');
         if (!bar || !prev || !next) return;
-        const step = () => Math.max(200, Math.round((this._folderBarVertical() ? bar.clientHeight : bar.clientWidth) * 0.8));
+        /* v6.12.21: шаг прокрутки — ровно одна кнопка папки (ширина/высота + зазор) */
+        const step = () => {
+            const tab = bar.querySelector('.folder-tab');
+            const gap = parseFloat(getComputedStyle(bar).gap) || 8;
+            if (!tab) return 140;
+            const r = tab.getBoundingClientRect();
+            return Math.max(40, Math.round((this._folderBarVertical() ? r.height : r.width) + gap));
+        };
         prev.addEventListener('click', () => {
             if (this._folderBarVertical()) bar.scrollBy({ top: -step(), behavior: 'smooth' });
             else bar.scrollBy({ left: -step(), behavior: 'smooth' });
@@ -898,7 +905,13 @@ class SpeedDial {
     _bindNotesScrollButtons() {
         for (const { bar, prev, next } of this._notesScrollTargets()) {
             if (!bar || !prev || !next) continue;
-            const step = () => Math.max(80, Math.round(bar.clientHeight * 0.8));
+            /* v6.12.21: шаг — ровно один элемент (папка заметок или заметка) */
+            const step = () => {
+                const item = bar.querySelector('.note-folder-tab') || bar.querySelector('.note-item');
+                const gap = parseFloat(getComputedStyle(bar).gap) || 8;
+                if (!item) return 80;
+                return Math.max(32, Math.round(item.getBoundingClientRect().height + gap));
+            };
             /* onclick вместо addEventListener: повторная привязка не плодит
                дубликаты обработчиков и не зависит от порядка инициализации */
             /* прокрутка шагом через scrollTop: smooth-анимация в этом контейнере
