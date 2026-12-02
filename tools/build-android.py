@@ -16,6 +16,7 @@
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -69,6 +70,28 @@ def tool(build_tools: Path, name: str) -> Path:
     sys.exit(f"Не найден инструмент {name} в {build_tools}")
 
 
+
+def sync_web_version(www: Path, name: str) -> None:
+    """Предсобранный android-background.js содержит вшитую версию проекта.
+
+    Если её не обновить, фоновая страница сравнивает установленную версию со
+    старой и бесконечно предлагает обновление. Держим версию равной манифесту.
+    """
+    for script in ("android-background.js", "project.js"):
+        path = www / script
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        marker = text.find("SpeedDialProject")
+        if marker < 0:
+            continue
+        head, tail = text[:marker], text[marker:]
+        tail = re.sub(r"version:\s*'[0-9.]+'", f"version: '{name}'", tail, count=1)
+        updated = head + tail
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+            print(f"версия синхронизирована: {script} -> {name}")
+
 def manifest_version() -> tuple[str, str]:
     text = MANIFEST.read_text(encoding="utf-8")
     import re
@@ -107,6 +130,8 @@ def main() -> None:
             shutil.copy2(item, www / item.name)
         elif item.is_dir():
             shutil.copytree(item, www / item.name)
+
+    sync_web_version(www, manifest_version()[1])
 
     for resource in sorted(RES.rglob("*")):
         if resource.is_file():
