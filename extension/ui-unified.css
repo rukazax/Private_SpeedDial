@@ -421,3 +421,27 @@ html {
     display: none !important;
     background: transparent !important;
 }
+/* Поля от края окна до плиток равны зазору между плитками (14 px) */
+.container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    padding: 14px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+/* Сетка занимает всю ширину без центрирования: поля = зазор 14 px */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+}
+/* Поля сетки = зазор 14 px; остаток ширины остаётся справа (см. отчёт) */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    justify-content: start !important;
+}
