@@ -4547,6 +4547,114 @@ Object.keys(translationsV699).forEach(lang => {
   if (translations[lang]) Object.assign(translations[lang], translationsV699[lang]);
 });
 
+/* v6.12.21: дополнение переводов — ключи, которых не было в словаре */
+Object.assign(translations.en, {
+    projectRepository: 'GitHub project'
+});
+
+Object.assign(translations.ru, {
+    projectRepository: 'Проект на GitHub'
+});
+
+Object.assign(translations.de, {
+    projectRepository: 'GitHub-Projekt',
+    downloadMobileApp: 'Mobile App herunterladen',
+    refreshBgShots: 'Alle Hintergründe aktualisieren',
+    refreshShotsProgress: 'Hintergründe werden aktualisiert: {done}/{total}',
+    refreshShotsDone: 'Hintergründe aktualisiert: {ok} gesetzt, {cleared} als Farbe',
+    refreshShotsNoData: 'Keine Lesezeichen mit Links gefunden'
+});
+
+Object.assign(translations.es, {
+    projectRepository: 'Proyecto en GitHub',
+    downloadMobileApp: 'Descargar app móvil',
+    refreshBgShots: 'Actualizar fondos de marcadores',
+    refreshShotsProgress: 'Actualizando fondos: {done}/{total}',
+    refreshShotsDone: 'Fondos actualizados: {ok} puestos, {cleared} en color',
+    refreshShotsNoData: 'No hay marcadores con enlaces'
+});
+
+Object.assign(translations.fr, {
+    projectRepository: 'Projet sur GitHub',
+    downloadMobileApp: "Télécharger l'appli mobile",
+    refreshBgShots: 'Actualiser les arrière-plans',
+    refreshShotsProgress: 'Mise à jour des arrière-plans : {done}/{total}',
+    refreshShotsDone: 'Arrière-plans mis à jour : {ok} posés, {cleared} en couleur',
+    refreshShotsNoData: 'Aucun favori avec lien'
+});
+
+Object.assign(translations.it, {
+    projectRepository: 'Progetto su GitHub',
+    downloadMobileApp: 'Scarica app mobile',
+    refreshBgShots: 'Aggiorna gli sfondi dei segnalibri',
+    refreshShotsProgress: 'Aggiornamento sfondi: {done}/{total}',
+    refreshShotsDone: 'Sfondi aggiornati: {ok} impostati, {cleared} a colore',
+    refreshShotsNoData: 'Nessun segnalibro con link'
+});
+
+Object.assign(translations.pt, {
+    projectRepository: 'Projeto no GitHub',
+    downloadMobileApp: 'Baixar app móvel',
+    refreshBgShots: 'Atualizar fundos dos favoritos',
+    refreshShotsProgress: 'Atualizando fundos: {done}/{total}',
+    refreshShotsDone: 'Fundos atualizados: {ok} definidos, {cleared} como cor',
+    refreshShotsNoData: 'Nenhum favorito com link'
+});
+
+Object.assign(translations.zh, {
+    projectRepository: 'GitHub 项目',
+    downloadMobileApp: '下载手机应用',
+    refreshBgShots: '刷新所有书签背景',
+    refreshShotsProgress: '正在刷新背景：{done}/{total}',
+    refreshShotsDone: '背景已更新：设置 {ok}，保留颜色 {cleared}',
+    refreshShotsNoData: '未找到带链接的书签'
+});
+
+Object.assign(translations.ja, {
+    projectRepository: 'GitHub プロジェクト',
+    downloadMobileApp: 'モバイルアプリをダウンロード',
+    refreshBgShots: 'すべての背景を更新',
+    refreshShotsProgress: '背景を更新中: {done}/{total}',
+    refreshShotsDone: '背景を更新しました: {ok} 件設定、{cleared} 件は色のまま',
+    refreshShotsNoData: 'リンク付きのブックマークがありません'
+});
+
+Object.assign(translations.ko, {
+    projectRepository: 'GitHub 프로젝트',
+    downloadMobileApp: '모바일 앱 다운로드',
+    refreshBgShots: '모든 배경 새로 고침',
+    refreshShotsProgress: '배경 새로 고침: {done}/{total}',
+    refreshShotsDone: '배경 업데이트됨: {ok}개 설정, {cleared}개 색상 유지',
+    refreshShotsNoData: '링크가 있는 북마크가 없습니다'
+});
+
+Object.assign(translations.tr, {
+    projectRepository: 'GitHub projesi',
+    downloadMobileApp: 'Mobil uygulamayı indir',
+    refreshBgShots: 'Tüm arka planları yenile',
+    refreshShotsProgress: 'Arka planlar yenileniyor: {done}/{total}',
+    refreshShotsDone: 'Arka planlar güncellendi: {ok} ayarlandı, {cleared} renk olarak kaldı',
+    refreshShotsNoData: 'Bağlantılı yer imi bulunamadı'
+});
+
+Object.assign(translations.hi, {
+    projectRepository: 'GitHub प्रोजेक्ट',
+    downloadMobileApp: 'मोबाइल ऐप डाउनलोड करें',
+    refreshBgShots: 'सभी बुकमार्क पृष्ठभूमि रीफ़्रेश करें',
+    refreshShotsProgress: 'पृष्ठभूमि रीफ़्रेश हो रही है: {done}/{total}',
+    refreshShotsDone: 'पृष्ठभूमि अपडेट हुई: {ok} सेट, {cleared} रंग में',
+    refreshShotsNoData: 'लिंक वाले बुकमार्क नहीं मिले'
+});
+
+Object.assign(translations.ar, {
+    projectRepository: 'مشروع GitHub',
+    downloadMobileApp: 'تنزيل تطبيق الهاتف',
+    refreshBgShots: 'تحديث كل خلفيات الإشارات',
+    refreshShotsProgress: 'جارٍ تحديث الخلفيات: {done}/{total}',
+    refreshShotsDone: 'تم تحديث الخلفيات: {ok} تم ضبطها، {cleared} بقي كاللون',
+    refreshShotsNoData: 'لا توجد إشارات مرجعية بروابط'
+});
+
 if (typeof window !== 'undefined') {
     window.translations = translations;
 }
