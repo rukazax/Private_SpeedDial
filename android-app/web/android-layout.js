@@ -348,4 +348,41 @@ if (typeof SettingsPage !== 'undefined') {
     setTimeout(add, 900);
     setTimeout(add, 2000);
     try { new MutationObserver(() => setTimeout(add, 150)).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();/* v6.12.20: на плитке только название (редактируемое), домен — если названия нет */
+(function androidTileTitles() {
+    const domainOf = (url) => {
+        try {
+            return new URL(url).hostname.replace(/^www\./, '');
+        } catch (e) {
+            return '';
+        }
+    };
+
+    const apply = () => {
+        const sd = window._speedDial;
+        if (!sd || !Array.isArray(sd.tiles)) return;
+        const byId = new Map(sd.tiles.map(t => [t.id, t]));
+        const tiles = document.querySelectorAll('.tile[data-tile-id]');
+        for (let i = 0; i < tiles.length; i++) {
+            const el = tiles[i];
+            const titleEl = el.querySelector('.tile-title');
+            if (!titleEl) continue;
+            const tile = byId.get(el.dataset.tileId);
+            if (!tile) continue;
+            const domain = domainOf(tile.url || '');
+            const title = String(tile.title || '').trim();
+            const looksLikeUrl = !title ||
+                /^https?:\/\//i.test(title) ||
+                title === domain ||
+                title === 'www.' + domain;
+            const text = looksLikeUrl ? (domain || title) : title;
+            if (titleEl.textContent !== text) titleEl.textContent = text;
+        }
+    };
+
+    setTimeout(apply, 600);
+    setTimeout(apply, 1500);
+    try {
+        new MutationObserver(() => setTimeout(apply, 80)).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
 })();

@@ -1116,3 +1116,31 @@ body.android-settings .container::before {
     font-size: 6px !important;
     line-height: 1.1 !important;
 }
+/* v6.12.20: на плитке только название (или домен, если названия нет) */
+.tile-url, .tile-domain {
+    display: none !important;
+}
+
+.tile-title {
+    -webkit-line-clamp: 2 !important;
+}
+
+.tile[data-tile-id] .tile-title {
+    text-align: center;
+}
+
+/* v6.12.20: название переносится на новую строку, если не помещается */
+.tile-title {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    -webkit-box-pack: unset !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    hyphens: auto;
+    max-height: 100% !important;
+    line-height: 1.15 !important;
+}
