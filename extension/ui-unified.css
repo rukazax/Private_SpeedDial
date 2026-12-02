@@ -70,9 +70,10 @@ button, .action-button, .row-btn, .sync-mode-btn, .dialog-actions > button {
 
 .container { padding: var(--ui-page-pad) !important; }
 
-/* Строки папок начинаются под шапкой (34 px) + зазор */
+/* Строки папок начинаются под шапкой (34 px) + тот же шаг 2 px,
+   что и между строкой папок и строкой подпапок */
 .content-area {
-    padding-top: 42px !important;
+    padding-top: 36px; /* уточняется header-fit.js по фактической высоте шапки */
 }
 
 /* ===== Строка папок ===== */
