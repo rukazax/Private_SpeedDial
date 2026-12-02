@@ -588,3 +588,16 @@ html {
     box-shadow: none !important;
     filter: none;
 }
+/* Верхняя панель без фона: только элементы на прозрачном слое */
+.header,
+.header::before,
+.header::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    opacity: 1 !important;
+}
