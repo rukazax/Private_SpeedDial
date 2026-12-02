@@ -356,13 +356,13 @@ html {
     overflow: visible !important;
 }
 
-/* Кнопки поисковых систем — прежний размер 28×28 */
+/* Кнопки поисковых систем — по высоте поля поиска (26 px) */
 .header .search-engine-btn,
 .search-engine-btn {
-    width: 28px !important;
-    min-width: 28px !important;
-    height: 28px !important;
-    min-height: 28px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
     font-size: 12px !important;
     padding: 0 !important;
     border-radius: 50% !important;
