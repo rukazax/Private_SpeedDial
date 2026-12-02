@@ -605,3 +605,10 @@ html {
 .folders-bar:not(.folders-subbar) {
     padding-top: 3px !important;
 }
+/* Внутри верхней панели нижнего поля нет */
+.header {
+    padding-bottom: 0 !important;
+    padding-top: 2px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
