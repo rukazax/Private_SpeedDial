@@ -457,3 +457,16 @@ html {
     column-gap: 14px !important;
     row-gap: 14px !important;
 }
+/* Боковые поля до плиток = 8 px (вдвое больше прежних 4),
+   зазор от строк папок до плиток такой же — 8 px */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    margin-top: 8px !important;
+}
+/* Сверху сетки полей нет: зазор до строк папок задаёт margin-top = 8 px */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    padding-top: 0 !important;
+    padding-bottom: 8px !important;
+    margin-top: 8px !important;
+}
