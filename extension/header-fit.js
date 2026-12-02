@@ -4,7 +4,7 @@
 (function () {
     'use strict';
 
-    const GAP = 3;
+    const GAP = 5;
     let scheduled = null;
 
     const fit = () => {
