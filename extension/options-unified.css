@@ -180,3 +180,74 @@ button[type="submit"],
     h1 { font-size: 22px; }
     .form-section { padding: 16px 14px 4px; }
 }
+
+/* Блоки «о приложении и обновлениях» — по центру */
+.support-header {
+    justify-content: center !important;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.footer p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: var(--ui-text-2, #9aa7b4);
+}
+
+.footer-buttons {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin-top: 12px !important;
+}
+
+.footer-buttons > a,
+.footer-app-link,
+.footer-support-link {
+    flex: 0 0 auto !important;
+}
+
+/* строка действий внизу формы — тоже по центру */
+.form-actions {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin: 22px 0 8px !important;
+}
+/* Блок «о приложении и обновлениях» — по центру страницы, не справа */
+.support-header {
+    display: flex !important;
+    float: none !important;
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+
+.support-header > a,
+.support-header .support-button {
+    flex: 0 0 auto !important;
+}
+/* Раздел «О приложении и обновления»: кнопки по центру */
+.form-section .project-links {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin: 4px 0 12px !important;
+}
+
+.form-section .project-links > a,
+.form-section .project-links > button {
+    flex: 0 0 auto !important;
+}
