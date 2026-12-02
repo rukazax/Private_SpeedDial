@@ -1,8 +1,6 @@
-/* Private Speed Dial — единая дизайн-система расширения (6.12.21)
-   Перенесено из APK: шкала типографики, геометрия кнопок, чипы, диалоги,
-   поиск и кнопки поисковых систем, плашка заметок.
-   ВАЖНО: геометрия шапки и строк папок не переопределяется — она остаётся
-   штатной, иначе строки папок и подпапок накладываются друг на друга. */
+/* Private Speed Dial — единая дизайн-система расширения (6.12.21, чистая версия)
+   Порядок: токены → база → шапка → строки папок → плитки → заметки → прочее.
+   Геометрия строк задаётся один раз, без дублирующих переопределений. */
 
 :root {
     --ui-control-h: 44px;
@@ -25,18 +23,25 @@
     --ui-fs-control: 14px;
     --ui-fs-caption: 12px;
     --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ui-page-pad: 4px;
+    --ui-header-gap: 8px;
+    --ui-tile-gap: 8px;
 }
 
-html, body, button, input, select, textarea, .tile, .tile-title, .folder-tab, .note-folder-tab {
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
     font-family: var(--ui-font) !important;
 }
 
-/* Кнопки: единая геометрия */
-button,
-.action-button,
-.row-btn,
-.sync-mode-btn,
-.dialog-actions > button {
+button, input, select, textarea, .tile, .tile-title, .folder-tab, .note-folder-tab {
+    font-family: var(--ui-font) !important;
+}
+
+/* Общие кнопки */
+button, .action-button, .row-btn, .sync-mode-btn, .dialog-actions > button {
     font-size: var(--ui-fs-control) !important;
     font-weight: 600 !important;
     border-radius: var(--ui-radius-control) !important;
@@ -50,53 +55,157 @@ button,
     border-radius: var(--ui-radius-control) !important;
 }
 
-/* Чипы папок: цвета задаются папкой (inline), подложка не перекрывается.
-   Активное состояние — кольцо, а не перекраска: цвет папки сохраняется. */
+/* ===== Шапка ===== */
+.header {
+    position: absolute !important;
+    top: var(--ui-page-pad) !important;
+    left: var(--ui-page-pad) !important;
+    right: var(--ui-page-pad) !important;
+    padding: 2px 8px !important;
+    min-height: 0 !important;
+    border-radius: 12px !important;
+    gap: 6px !important;
+    z-index: 30;
+}
+
+.container { padding: var(--ui-page-pad) !important; }
+
+/* Строки папок начинаются под шапкой (34 px) + зазор */
+.content-area {
+    padding-top: 42px !important;
+}
+
+/* ===== Строка папок ===== */
+.folders-bar-wrap {
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 var(--ui-page-pad) !important;
+    height: auto !important;
+    z-index: auto !important;
+}
+
+.folders-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 2px !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: none;
+}
+
+.folders-bar::-webkit-scrollbar { display: none; }
+
 .folder-tab, .note-folder-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 28px !important;
+    min-height: 28px !important;
     padding: 0 12px !important;
-    border-radius: var(--ui-radius-control) !important;
     border: 1px solid transparent !important;
+    border-radius: var(--ui-radius-control) !important;
+    font-size: var(--ui-fs-control) !important;
+    font-weight: 600 !important;
     box-shadow: none !important;
+    flex: 0 0 auto !important;
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease, transform .09s ease !important;
 }
 
-.folder-tab[style*="background"] {
-    border-color: rgba(255, 255, 255, .16) !important;
+.folder-tab[style*="background"] { border-color: rgba(255, 255, 255, .16) !important; }
+.folder-tab:hover { filter: brightness(1.12); }
+.folder-tab.active { border-color: var(--ui-accent) !important; box-shadow: 0 0 0 1px var(--ui-accent) !important; }
+.folder-tab.active-branch { border-color: rgba(255, 255, 255, .55) !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .45) !important; }
+
+.folder-tab:active, .note-folder-tab:active, .note-item:active, .expand-sidebar-button:active {
+    transform: scale(.97) !important;
 }
 
-.folder-tab:hover, .note-folder-tab:hover {
-    filter: brightness(1.12);
+/* стрелки и «+» — той же высоты, что кнопки папок */
+.folder-scroll-btn, .add-folder-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 4px !important;
+    border-radius: 8px !important;
+    flex: 0 0 auto !important;
 }
 
-/* Активная папка или подпапка — акцентное кольцо, фон остаётся цветом папки */
-.folder-tab.active {
-    border-color: var(--ui-accent) !important;
-    box-shadow: 0 0 0 1px var(--ui-accent) !important;
+/* ===== Строка подпапок ===== */
+.folders-subbar-wrap {
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 var(--ui-page-pad) !important;
+    height: auto !important;
+    background: transparent !important;
+    z-index: auto !important;
 }
 
-/* Родительская папка активной подпапки остаётся выделенной */
-.folder-tab.active-branch {
-    border-color: rgba(255, 255, 255, .55) !important;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .45) !important;
+.folders-subbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 2px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
 }
 
-/* Плитки: только название, перенос строк; размеры плиток не меняются */
+.folders-subbar::-webkit-scrollbar { display: none; }
+
+.folders-subbar .folder-tab {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 13px !important;
+}
+
+/* Одинаковый зазор до плиток при любом состоянии строк */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    margin-top: var(--ui-tile-gap) !important;
+}
+
+/* ===== Плитки ===== */
 .tile-url { display: none !important; }
 
 .tile-title {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    max-height: 2.5em !important;
     font-weight: 600 !important;
     line-height: 1.22 !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
-    overflow: hidden !important;
     text-overflow: clip !important;
-    display: block !important;
-    -webkit-line-clamp: unset !important;
-    -webkit-box-orient: unset !important;
-    max-height: 100% !important;
+    transform: none !important;
 }
 
-/* Добавление закладки: прозрачная плитка со штриховой обводкой */
+.tile-title, .tile { animation: none !important; }
+
 .add-tile {
     background: transparent !important;
     border: 1.5px dashed rgba(255, 255, 255, .18) !important;
@@ -111,28 +220,21 @@ button,
     color: var(--ui-text-3) !important;
 }
 
-/* Диалоги */
-.modal-content,
-.dialog-box {
+/* ===== Диалоги и поля ===== */
+.modal-content, .dialog-box {
     border-radius: var(--ui-radius-dialog) !important;
     background: var(--ui-surface-2) !important;
     border: 1px solid var(--ui-stroke) !important;
 }
 
-.modal-content h3,
-.dialog-box h3 {
+.modal-content h3, .dialog-box h3 {
     font-size: 18px !important;
     font-weight: 650 !important;
     line-height: 1.25 !important;
 }
 
-input[type="text"],
-input[type="number"],
-input[type="url"],
-input[type="password"],
-input[type="search"],
-select,
-textarea {
+input[type="text"], input[type="number"], input[type="url"],
+input[type="password"], input[type="search"], select, textarea {
     font-size: var(--ui-fs-body) !important;
     border-radius: var(--ui-radius-control) !important;
 }
@@ -141,16 +243,8 @@ h1 { font-size: var(--ui-fs-title) !important; }
 h2 { font-size: 16px !important; }
 small, .hint { font-size: var(--ui-fs-caption) !important; }
 
-/* Поиск: компактный, минимальная высота верхней панели */
-.header {
-    padding: 2px 8px !important;
-    min-height: 0 !important;
-    gap: 6px !important;
-}
-
-.header input[type="text"],
-.header input[type="search"],
-.search-container input {
+/* ===== Поиск ===== */
+.header input[type="text"], .header input[type="search"], .search-container input {
     height: 26px !important;
     min-height: 26px !important;
     padding: 0 10px !important;
@@ -158,9 +252,7 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
     border-radius: 10px !important;
 }
 
-.search-container button,
-.search-container .icon-button,
-.search-button {
+.search-container button, .search-container .icon-button {
     height: 26px !important;
     min-height: 26px !important;
     width: 26px !important;
@@ -170,9 +262,7 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
     font-size: 13px !important;
 }
 
-/* Кнопки поисковых систем «G» и «Я» — круглые, по высоте поля */
-/* Круглая форма и размер — только геометрия. Цвета НЕ переопределяются:
-   они настраиваются пользователем (движок поиска, тема, акцент). */
+/* Кнопки поисковых систем — круглые, цвета настраиваемые (не перекрываются) */
 .search-engine-btn {
     width: 28px !important;
     min-width: 28px !important;
@@ -189,7 +279,7 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
     flex: 0 0 auto !important;
 }
 
-/* Курсы валют — всегда в одну строку */
+/* ===== Курсы валют — одна строка ===== */
 .currency-widget {
     flex-wrap: nowrap !important;
     gap: 6px !important;
@@ -199,290 +289,43 @@ small, .hint { font-size: var(--ui-fs-caption) !important; }
 
 .currency-widget .currency-pair { white-space: nowrap !important; }
 
-/* Плашка «Заметки» вмещает надпись полностью */
+/* ===== Плашка «Заметки» ===== */
 .expand-sidebar-button {
     height: 72px !important;
     min-height: 72px !important;
     max-height: none !important;
     padding: 12px 0 !important;
-    box-sizing: border-box !important;
     overflow: visible !important;
     font-size: 13px !important;
     letter-spacing: .5px !important;
-}
-
-/* Верхняя панель: иконки и виджеты — по высоте поля (минимальная панель) */
-.header .icon-button,
-.header .widget,
-.header .tile-size-control,
-.header button {
-    height: 28px !important;
-    min-height: 28px !important;
-    width: 28px !important;
-    min-width: 28px !important;
-    border-radius: 8px !important;
-    padding: 0 !important;
-}
-
-.header .icon-button svg,
-.header .header-icon-svg {
-    width: 15px !important;
-    height: 15px !important;
-}
-
-.header .widget { width: auto !important; min-width: 0 !important; padding: 0 4px !important; }
-/* Отступ под шапкой не переопределяется: у контейнера уже есть нужный зазор (12 px). */
-/* 6.12.21: логичная анимация нажатия — лёгкое вдавливание и тональный отклик,
-   без вращений, подскоков и масштабирования активного состояния */
-.folder-tab,
-.note-folder-tab,
-.note-item,
-.expand-sidebar-button {
-    transition: background-color .12s ease, border-color .12s ease,
-                color .12s ease, transform .09s ease !important;
-    transform: none !important;
     animation: none !important;
+    transition: background-color .12s ease, transform .09s ease !important;
 }
 
-.folder-tab:active,
-.note-folder-tab:active,
-.note-item:active,
-.expand-sidebar-button:active {
-    transform: scale(.97) !important;
-    background-color: rgba(255, 255, 255, .09) !important;
+/* ===== Анимация нажатия ===== */
+.folder-tab, .note-folder-tab, .note-item, .expand-sidebar-button {
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease, transform .09s ease !important;
 }
 
-.folder-tab.active:active,
-.note-folder-tab.active:active {
-    transform: scale(.97) !important;
-    background-color: var(--ui-accent-soft) !important;
-}
-
-/* плашка «Заметки» больше не вращается при раскрытии */
-.expand-sidebar-button.spinning,
-.expand-sidebar-button.spinning::before {
-    animation: none !important;
-}
-
-.folder-tab:hover,
-.note-folder-tab:hover {
-    transform: none !important;
-}
-/* Верхнее меню: минимальные внешние отступы */
-.header {
-    padding: 1px 4px !important;
-    top: 4px !important;
-    left: 4px !important;
-    right: 4px !important;
-    margin: 0 !important;
-    border-radius: 12px !important;
-}
-.header::before { border-radius: 12px !important; }
-/* Минимальные внешние отступы контейнера (верхний отступ был 16 px) */
-.container {
-    padding: 4px 6px 8px !important;
-}
-/* 6.12.21: полоса прокрутки — тонкая и приглушённая, без акцентного цвета */
+/* ===== Полоса прокрутки ===== */
 html {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, .14) transparent;
 }
 
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, .13);
     border: 2px solid transparent;
     background-clip: content-box;
     border-radius: 8px;
 }
-
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, .22);
-    background-clip: content-box;
-}
-
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .22); background-clip: content-box; }
 ::-webkit-scrollbar-corner { background: transparent; }
 
-/* Полоса внутри прокручиваемых панелей — та же логика */
-.content-area::-webkit-scrollbar,
-.notes-list::-webkit-scrollbar,
-.folders-bar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-/* 6.12.21: стрелки прокрутки папок и кнопка «+» — одной высоты с кнопками папок */
-.folder-tab,
-.note-folder-tab {
-    height: 28px !important;
-    min-height: 28px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-}
-
-.folder-scroll-btn,
-.add-folder-button {
-    height: 28px !important;
-    min-height: 28px !important;
-    width: 28px !important;
-    min-width: 28px !important;
-    padding: 0 !important;
-    border-radius: 8px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-    flex: 0 0 auto !important;
-}
-/* ===== 6.12.21: единый шаг отступов для всего интерфейса =====
-   Шаг 4 px: вокруг верхнего меню, вокруг меню папок и по краям страницы.
-   Промежуток «папки → подпапки» убран, а тот же шаг применён к зазору
-   между верхним меню и строкой папок. */
-
-body {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.container {
-    padding: 4px !important;
-}
-
-.header {
-    top: 4px !important;
-    left: 4px !important;
-    right: 4px !important;
-}
-
-/* Строка папок: те же внешние отступы, внутренние — вокруг стрелок */
-.folders-bar-wrap {
-    margin-top: -16px !important;
-    margin-bottom: 4px !important;
-    padding: 0 4px !important;
-}
-
-.folders-bar {
-    padding: 0 2px !important;
-    gap: 6px !important;
-}
-
-.folder-scroll-btn {
-    margin: 0 4px !important;
-}
-
-/* Подпапки вплотную к папкам, без промежутка */
-.folders-subbar-wrap {
-    margin-top: 0 !important;
-    margin-bottom: 4px !important;
-    padding: 0 4px !important;
-}
-
-.folders-subbar {
-    margin: 0 !important;
-    padding: 0 2px 2px !important;
-    border-radius: 0 0 10px 10px !important;
-}
-
-/* Нижняя область — тот же шаг, что и сверху */
-.content-area {
-    padding-bottom: 4px !important;
-}
-/* Точная подгонка зазора: строки папок поднимаются на 8 px —
-   заголовок → папки = 4 px, папки → подпапки = 0 px */
-/* Порядок и отступы как на эскизе:
-   верхнее меню → 8 px → панель папок (кнопки целиком) →
-   панель подпапок, прикрытая сверху строкой папок */
-.folders-bar-wrap {
-    transform: translateY(-4px) !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-
-.folders-subbar-wrap {
-    transform: none !important;
-    margin-top: 6px !important;
-    margin-bottom: 0 !important;
-    position: relative !important;
-    z-index: 15 !important;
-}
-
-/* прикрываем верх подпапок, но текст остаётся видимым */
-.folders-subbar {
-    padding-top: 1px !important;
-    padding-bottom: 1px !important;
-    border-radius: 0 0 10px 10px !important;
-}
-
-.folders-bar-wrap { z-index: 22 !important; }
-/* Название переносится, но не выходит за плитку: до двух строк */
-.tile-title {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    max-height: 2.5em !important;
-}
-/* Кнопки папок не подрезаются: у строки есть вертикальные поля и она не обрезает контент */
-.folders-bar-wrap {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    align-items: center !important;
-}
-
-.folders-bar {
-    padding: 4px 2px !important;
-    height: auto !important;
-    min-height: 36px !important;
-    overflow-y: visible !important;
-    align-items: center !important;
-}
-
-.folders-subbar {
-    padding: 5px 2px 3px !important;
-    min-height: 0 !important;
-}
-/* Строка папок начинается строго под верхним меню: без transform, отступ задаёт контейнер */
-.folders-bar-wrap {
-    transform: none !important;
-}
-
-.content-area {
-    padding-top: 0 !important;
-}
-/* Строка подпапок без фона: только кнопки */
-.folders-subbar,
-.folders-subbar-wrap {
-    background: transparent !important;
-    background-color: transparent !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-}
-
-.folders-subbar::before,
-.folders-subbar-wrap::before {
-    display: none !important;
-}
-/* Контент начинается под шапкой: 42 px = высота шапки (34) + зазор 8.
-   Строки папок и подпапок идут в обычном потоке, сетка — сразу под ними. */
-.content-area {
-    padding-top: 42px !important;
-}
-
+/* Внутренние поля сетки убираем: зазор задаёт только margin-top */
 .speed-dial-grid, #speedDialGrid, .tiles-grid {
+    padding-top: 0 !important;
     margin-top: 8px !important;
 }
-
-.folders-bar-wrap { transform: none !important; }
