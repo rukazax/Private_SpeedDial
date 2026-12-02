@@ -95,7 +95,7 @@ if (typeof SpeedDial !== 'undefined') {
             const url=t.querySelector('.tile-url,.tile-domain');
             const icon=t.querySelector('.tile-icon');
             if(dense){
-                if(title){title.style.fontSize='9.5px';title.style.lineHeight='1.15';title.style.webkitLineClamp='1';}
+                if(title){title.style.fontSize='7px';title.style.lineHeight='1.15';title.style.webkitLineClamp='1';}
                 if(url) url.style.display='none';
                 if(icon){icon.style.width='30px';icon.style.height='30px';icon.style.marginBottom='3px';}
             }else{

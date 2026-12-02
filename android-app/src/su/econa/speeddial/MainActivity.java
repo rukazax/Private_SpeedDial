@@ -77,6 +77,8 @@ public class MainActivity extends Activity {
         w.setBackgroundColor(0xff101720);
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
+        /* v6.12.19: размеры интерфейса задаёт приложение, а не системный масштаб шрифта */
+        s.setTextZoom(100);
         s.setAllowFileAccess(false); s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setSupportMultipleWindows(false); s.setJavaScriptCanOpenWindowsAutomatically(false);

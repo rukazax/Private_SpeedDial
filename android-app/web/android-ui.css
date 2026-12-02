@@ -1103,3 +1103,16 @@ body.android-settings .container::before {
 #proPanelFab {
     display: none !important;
 }
+
+/* v6.12.19: подписи на плитках вдвое мельче */
+.tile-title {
+    font-size: 7px !important;
+    line-height: 1.15 !important;
+    font-weight: 600 !important;
+    -webkit-line-clamp: 2 !important;
+}
+
+.tile-url, .tile-domain {
+    font-size: 6px !important;
+    line-height: 1.1 !important;
+}
