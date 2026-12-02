@@ -445,3 +445,15 @@ html {
 .speed-dial-grid, #speedDialGrid, .tiles-grid {
     justify-content: start !important;
 }
+/* Поля как у шапки (4 px), крайние столбцы прижаты к краям,
+   зазор между плитками динамический: space-between распределяет остаток */
+.speed-dial-grid, #speedDialGrid, .tiles-grid {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    justify-content: space-between !important;
+    column-gap: 14px !important;
+    row-gap: 14px !important;
+}
