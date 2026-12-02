@@ -601,3 +601,7 @@ html {
     border: none !important;
     opacity: 1 !important;
 }
+/* Верхнее поле кнопок папок внутри строки увелично на 1 px (2 -> 3) */
+.folders-bar:not(.folders-subbar) {
+    padding-top: 3px !important;
+}
