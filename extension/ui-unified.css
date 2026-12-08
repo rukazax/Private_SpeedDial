@@ -643,3 +643,8 @@ html {
     display: none !important;
     background: transparent !important;
 }
+/* 6.12.23: перетаскивание плиток — визуальная обратная связь */
+.speed-dial-grid .tile[draggable="true"] { cursor: grab; }
+.speed-dial-grid .tile.dragging { opacity: .45; cursor: grabbing; }
+.speed-dial-grid .tile.drag-before { box-shadow: inset 0 3px 0 0 var(--ui-accent, #2ec4b6) !important; }
+.speed-dial-grid .tile.drag-after { box-shadow: inset 0 -3px 0 0 var(--ui-accent, #2ec4b6) !important; }

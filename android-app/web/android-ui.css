@@ -1144,3 +1144,9 @@ body.android-settings .container::before {
     max-height: 100% !important;
     line-height: 1.15 !important;
 }
+
+/* 6.12.23: перетаскивание плиток в APK — визуальная обратная связь */
+.tile[draggable="true"] { cursor: grab; }
+.tile.dragging { opacity: .45; }
+.tile.drag-before { box-shadow: inset 0 3px 0 0 var(--ui-accent, #2ec4b6) !important; }
+.tile.drag-after { box-shadow: inset 0 -3px 0 0 var(--ui-accent, #2ec4b6) !important; }
