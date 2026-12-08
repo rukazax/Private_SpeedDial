@@ -15,7 +15,7 @@
    ============================================================ */
 
 (function () {
-    const PRO = { version: '6.12.23' };
+    const PRO = { version: '6.12.24' };
     window.PSPro = PRO;
 
     const app = () => window._speedDial;

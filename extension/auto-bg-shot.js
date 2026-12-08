@@ -37,7 +37,8 @@
 
     const applyShot = async (app, url) => {
         if (!url || typeof PSPro === 'undefined' || !PSPro.screenshotUrl) return false;
-        const shot = PSPro.screenshotUrl(url, SHOT_WIDTH);
+        /* 6.12.24: подбираем рабочий снимок через цепочку провайдеров */
+        const shot = PSPro.pickShot ? await PSPro.pickShot(url, SHOT_WIDTH) : PSPro.screenshotUrl(url, SHOT_WIDTH);
         if (!shot) return false;
         let target = null;
         for (const t of app.tiles) {
